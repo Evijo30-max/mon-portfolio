@@ -21,7 +21,7 @@ export function ParticleNetwork() {
     let nodes: Node[] = []
     let raf = 0
 
-    function resize() {
+    const resize = () => {
       const parent = canvas.parentElement
       if (!parent) return
       width = parent.clientWidth
@@ -41,7 +41,7 @@ export function ParticleNetwork() {
       }))
     }
 
-    function draw() {
+    const draw = () => {
       ctx.clearRect(0, 0, width, height)
       const MAX = 130
 
@@ -90,12 +90,12 @@ export function ParticleNetwork() {
       raf = requestAnimationFrame(draw)
     }
 
-    function onMove(e: MouseEvent) {
+    const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
       mouse.x = e.clientX - rect.left
       mouse.y = e.clientY - rect.top
     }
-    function onLeave() {
+    const onLeave = () => {
       mouse.x = -9999
       mouse.y = -9999
     }

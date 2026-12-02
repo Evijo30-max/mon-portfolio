@@ -4,7 +4,10 @@ import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { ParticleNetwork } from './particle-network'
 
-const NAME = 'ERIC..EVINA MBAHO'
+const NAME = 'ERIC EVINA MBAHO'
+const WORDS = NAME.split(' ')
+const charIndex = (wi: number, ci: number) =>
+  WORDS.slice(0, wi).reduce((acc, w) => acc + w.length + 1, 0) + ci
 const ROLE = 'Élève Ingénieur Télécom & Développeur'
 
 function TypeLine({ start }: { start: boolean }) {
@@ -49,42 +52,49 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <h1 className="font-display text-[clamp(3.5rem,17vw,15rem)] uppercase leading-[0.8] tracking-tight text-offwhite">
           <span className="sr-only">{NAME} — élève ingénieur des travaux de télécommunications & développeur réseaux</span>
-          <span aria-hidden="true" className="flex flex-wrap">
-            {NAME.split('').map((char, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ y: '-120%', opacity: 0, rotate: -8 }}
-                animate={ready ? { y: 0, opacity: 1, rotate: 0 } : {}}
-                transition={{
-                  delay: 0.15 + i * 0.09,
-                  type: 'spring',
-                  stiffness: 320,
-                  damping: 12,
-                  mass: 0.7,
-                }}
-                onAnimationComplete={() => {
-                  if (i === NAME.length - 1) setTyped(true)
-                }}
-              >
-                <motion.span
-                  className="inline-block"
-                  animate={
-                    ready
-                      ? {
-                          textShadow: [
-                            '0 0 0px rgba(0,230,140,0)',
-                            '0 0 45px rgba(0,230,140,0.9)',
-                            '0 0 0px rgba(0,230,140,0)',
-                          ],
+          <span aria-hidden="true" className="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-8">
+            {WORDS.map((word, wi) => (
+              <span key={wi} className="flex">
+                {word.split('').map((char, ci) => {
+                  const i = charIndex(wi, ci)
+                  return (
+                    <motion.span
+                      key={ci}
+                      className="inline-block"
+                      initial={{ y: '-120%', opacity: 0, rotate: -8 }}
+                      animate={ready ? { y: 0, opacity: 1, rotate: 0 } : {}}
+                      transition={{
+                        delay: 0.15 + i * 0.09,
+                        type: 'spring',
+                        stiffness: 320,
+                        damping: 12,
+                        mass: 0.7,
+                      }}
+                      onAnimationComplete={() => {
+                        if (i === NAME.length - 1) setTyped(true)
+                      }}
+                    >
+                      <motion.span
+                        className="inline-block"
+                        animate={
+                          ready
+                            ? {
+                                textShadow: [
+                                  '0 0 0px rgba(0,230,140,0)',
+                                  '0 0 45px rgba(0,230,140,0.9)',
+                                  '0 0 0px rgba(0,230,140,0)',
+                                ],
+                              }
+                            : {}
                         }
-                      : {}
-                  }
-                  transition={{ delay: 1 + i * 0.05, duration: 1.2 }}
-                >
-                  {char}
-                </motion.span>
-              </motion.span>
+                        transition={{ delay: 1 + i * 0.05, duration: 1.2 }}
+                      >
+                        {char}
+                      </motion.span>
+                    </motion.span>
+                  )
+                })}
+              </span>
             ))}
           </span>
         </h1>

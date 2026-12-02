@@ -28,7 +28,7 @@ export function Footer() {
           Evijo 30<span className="text-phosphor">.</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-        <span className="text-phosphor tabular-nums">Portfolio d'Eric Evina M.</span><span>© {new Date().getFullYear()} — Tous droits réservés</span>
+        <span className="text-phosphor tabular-nums">Portfolio d'Eric Evina Mbaho</span><span>© {new Date().getFullYear()} — Tous droits réservés</span>
           <span className="hidden md:inline text-border">|</span>
           <span>
             Douala <span className="text-phosphor tabular-nums">{time || '--:--:--'}</span>

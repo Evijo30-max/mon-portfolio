@@ -82,14 +82,17 @@ export function Projects() {
                 )}
                 {project.demo && (
                   <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        e.preventDefault()
+                        window.open(project.demo, '_blank', 'noopener,noreferrer')
+                      }}
                       className="underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
                     >
                       Voir la démo ↗
-                    </a>
+                    </button>
                   </span>
                 )}
               </div>

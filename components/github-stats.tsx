@@ -11,26 +11,39 @@ function Counter({ value }: { value: number }) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    // Animer dès que la section est visible, avec fallback au montage
+    let started = false
+    const startAnim = () => {
+      if (started || done.current) return
+      started = true
+      done.current = true
+      const duration = 1400
+      const start = performance.now()
+      function tick(now: number) {
+        const p = Math.min((now - start) / duration, 1)
+        const eased = 1 - Math.pow(1 - p, 3)
+        setDisplay(Math.floor(eased * value))
+        if (p < 1) requestAnimationFrame(tick)
+        else setDisplay(value)
+      }
+      requestAnimationFrame(tick)
+    }
     const obs = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !done.current) {
-          done.current = true
-          const duration = 1400
-          const start = performance.now()
-          function tick(now: number) {
-            const p = Math.min((now - start) / duration, 1)
-            const eased = 1 - Math.pow(1 - p, 3)
-            setDisplay(Math.floor(eased * value))
-            if (p < 1) requestAnimationFrame(tick)
-            else setDisplay(value)
-          }
-          requestAnimationFrame(tick)
-        }
+        if (e.isIntersecting) startAnim()
       },
-      { threshold: 0.6 },
+      { threshold: 0 },
     )
     obs.observe(el)
-    return () => obs.disconnect()
+    // Fallback : si déjà dans le viewport au montage
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight && rect.bottom > 0) startAnim()
+    // Fallback ultime : animer après 1s même si pas visible
+    const fallback = setTimeout(() => startAnim(), 1000)
+    return () => {
+      obs.disconnect()
+      clearTimeout(fallback)
+    }
   }, [value])
 
   return (
