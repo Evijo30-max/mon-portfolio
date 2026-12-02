@@ -4,26 +4,24 @@ export const NAV_LINKS = [
   { label: 'Projets', href: '#projects', index: '03' },
   { label: 'Collaborations', href: '#collab', index: '04' },
   { label: 'Parcours', href: '#timeline', index: '05' },
-  { label: 'Lab', href: '#lab', index: '06' },
-  { label: 'Contact', href: '#contact', index: '067' },
+  { label: 'Éducation', href: '#education', index: '06' },
+  { label: 'Formations', href: '#certifications', index: '07' },
+  { label: 'Contact', href: '#contact', index: '' },
 ]
 
 export const MARQUEE_WORDS = [
   'RÉSEAUX',
-  'CODE',
   'TÉLÉCOM',
-  'APPLE',
-  'DEV',
-  'CONSOLE',
-  'JAVA',
-  'CISCO',
+  'PROTOCOLES',
   'LINUX',
   'PYTHON',
-  'PROTOCOLES',
-  'ECHECS',
-  'JAVASCRIPT',
-  'DAMES',
-  'ENTREPRENEURIAT',
+  'DJANGO',
+  'REACT',
+  'POSTGRESQL',
+  'AUTOMATISATION',
+  'DOCKER',
+  'SÉCURITÉ',
+  'WEB',
 ]
 
 export type SkillNode = {
@@ -34,112 +32,159 @@ export type SkillNode = {
 }
 
 export const SKILLS: SkillNode[] = [
-  { id: 'routing', label: 'Routage & Switching', group: 'network', related: ['cisco', 'bgp', 'vlan', 'linux'] },
-  { id: 'cisco', label: 'Cisco IOS', group: 'network', related: ['routing', 'vlan', 'bgp'] },
-  { id: 'bgp', label: 'BGP / OSPF', group: 'network', related: ['routing', 'cisco'] },
+  { id: 'routing', label: 'Routage & commutation', group: 'network', related: ['cisco', 'vlan', 'linux'] },
+  { id: 'cisco', label: 'Cisco IOS', group: 'network', related: ['routing', 'vlan'] },
   { id: 'vlan', label: 'VLAN / VPN', group: 'network', related: ['routing', 'cisco', 'security'] },
-  { id: 'security', label: 'Sécurité', group: 'network', related: ['vlan', 'linux', 'python'] },
-  { id: 'python', label: 'Python', group: 'code', related: ['automation', 'api', 'security'] },
+  { id: 'security', label: 'Sécurité réseau', group: 'network', related: ['vlan', 'linux', 'python'] },
+  { id: 'python', label: 'Python', group: 'code', related: ['django', 'api', 'security'] },
+  { id: 'django', label: 'Django / DRF', group: 'code', related: ['python', 'api', 'postgresql'] },
   { id: 'js', label: 'JavaScript / TS', group: 'code', related: ['react', 'api', 'node'] },
   { id: 'react', label: 'React / Next.js', group: 'code', related: ['js', 'node'] },
   { id: 'node', label: 'Node.js', group: 'code', related: ['js', 'react', 'api'] },
-  { id: 'api', label: 'API REST', group: 'code', related: ['python', 'js', 'node'] },
+  { id: 'api', label: 'API REST', group: 'code', related: ['python', 'django', 'js', 'node'] },
+  { id: 'postgresql', label: 'PostgreSQL', group: 'systems', related: ['django', 'docker', 'linux'] },
   { id: 'linux', label: 'Linux', group: 'systems', related: ['bash', 'docker', 'security', 'routing'] },
   { id: 'bash', label: 'Bash / Shell', group: 'systems', related: ['linux', 'automation'] },
-  { id: 'docker', label: 'Docker', group: 'systems', related: ['linux', 'node'] },
-  { id: 'automation', label: 'Automation', group: 'systems', related: ['python', 'bash'] },
+  { id: 'docker', label: 'Docker', group: 'systems', related: ['linux', 'postgresql'] },
+  { id: 'automation', label: 'Automatisation', group: 'systems', related: ['python', 'bash'] },
 ]
 
 export const TECH_STACK = [
-  { cmd: 'cat /etc/network', out: 'Cisco · Juniper · pfSense · Wireshark' },
-  { cmd: 'python3 --version', out: 'Python 3.12 · Flask · Scapy · Ansible' },
-  { cmd: 'node --version', out: 'Node 22 · Next.js · TypeScript · React' },
-  { cmd: 'kali[]linux -a', out: 'Debian · Arch · Ubuntu Server · WSL2' },
-  { cmd: 'docker ps', out: 'Docker · Compose · Proxmox · VMware' },
-  { cmd: 'git config user', out: 'Git · GitHub Actions · CI/CD' },
-  { cmd: 'cat/simple/web', out: 'Html5 · CSS3 · JS · PHP' },
+  { cmd: 'show ip route', out: 'Cisco IOS · VLAN · routage · Wireshark' },
+  { cmd: 'python3 --version', out: 'Python 3 · Django · Django REST Framework' },
+  { cmd: 'node --version', out: 'Node.js · Next.js · TypeScript · React' },
+  { cmd: 'ip -br addr', out: 'Debian · Ubuntu Server · WSL2' },
+  { cmd: 'docker ps', out: 'Docker · Docker Compose' },
+  { cmd: 'git log --oneline', out: 'Git · GitHub' },
+  { cmd: 'ls stack/web', out: 'HTML · CSS · JavaScript' },
 ]
+
+export type ProjectStatus =
+  | 'en-developpement'
+  | 'en-ligne'
+  | 'maquette'
+  | 'academique'
+  | 'en-conception'
 
 export type Project = {
   id: string
   title: string
   year: string
   category: string
+  status: ProjectStatus
   description: string
   tags: string[]
-  image: string
+  repo?: string
+  demo?: string
 }
 
 export const PROJECTS: Project[] = [
   {
-    id: 'netmon',
-    title: 'NetPulse',
-    year: 'ongoing',
-    category: 'Supervision réseau',
-    description:
-      'Outil de supervision temps réel qui cartographie la topologie et visualise le flux de paquets nœud par nœud.',
-    tags: ['Python', 'SNMP', 'React', 'WebSocket'],
-    image: '/project-network-monitor.png',
-  },
-  {
-    id: 'vpn',
-    title: 'TunnelForge',
-    year: 'ongoing',
-    category: 'Sécurité',
-    description:
-      'Générateur et gestionnaire de tunnels VPN WireGuard avec rotation de clés et interface de contrôle.',
-    tags: ['WireGuard', 'Go', 'Linux', 'CLI'],
-    image: '/project-vpn.png',
-  },
-  {
-    id: 'iot',
-    title: 'MeshSense',
-    year: 'ongoing',
-    category: 'IoT / Edge',
-    description:
-      'Réseau maillé de capteurs sur Raspberry Pi remontant la télémétrie via MQTT vers un dashboard live.',
-    tags: ['Raspberry Pi', 'MQTT', 'Python', 'Grafana'],
-    image: '/project-iot.png',
-  },
-  {
-    id: 'dash',
-    title: 'GridBoard',
-    year: 'ongoing',
-    category: 'Web App',
-    description:
-      'Tableau de bord analytique modulaire avec widgets temps réel et thème terminal entièrement personnalisable.',
-    tags: ['Next.js', 'TypeScript', 'D3', 'Postgres'],
-    image: '/project-dashboard.png',
-  },
-  {
-    id: 'cli',
-    title: 'netcli',
-    year: 'ongoing',
-    category: 'Outil dev',
-    description:
-      'CLI d\'automatisation réseau : audit de configuration, sauvegarde et déploiement massif d\'équipements.',
-    tags: ['Python', 'Netmiko', 'Click', 'YAML'],
-    image: '/project-cli.png',
-  },
-  {
-    id: 'lab',
-    title: 'HomeLab',
-    year: 'ongoing',
-    category: 'Infrastructure',
-    description:
-      'Lab personnel : cluster Proxmox, routage BGP interne, DNS auto-hébergé et CI/CD complet.',
-    tags: ['Proxmox', 'BGP', 'Docker', 'Ansible'],
-    image: '/project-lab.png',
-  },
-  {
-    id: 'shop',
+    id: 'dailymobile',
     title: 'DailyMobile',
-    year: 'ongoing',
-    category: 'shop',
+    year: '2026',
+    category: 'Boutique & atelier',
+    status: 'en-developpement',
     description:
-      'Boutique online pour particulier : Commande, Répération, DNS auto-hébergé et CI/CD complet.',
-    tags: ['DJANGO', 'NODE', 'Docker', 'PostgreSQL'],
-    image: '/project-lab.png',
+      "Application de boutique et de gestion d'atelier : catalogue de produits, commandes, suivi des réparations et authentification personnalisée. Développée en local, pas encore déployée.",
+    tags: ['Python', 'Django', 'DRF', 'PostgreSQL'],
+    repo: 'https://github.com/Evijo30-max/dailymobile',
+  },
+  {
+    id: 'mcwallet',
+    title: 'McWallet',
+    year: '2026',
+    category: 'Portefeuille électronique',
+    status: 'en-developpement',
+    description:
+      "Portefeuille multi-devises : un compte par devise, dépôts et retraits validés par un administrateur, conversions atomiques. Back-end Django REST + front-end React, exécuté en local via Docker.",
+    tags: ['Django REST', 'React', 'Vite', 'PostgreSQL'],
+    repo: 'https://github.com/Evijo30-max/mcwallet',
+  },
+  {
+    id: 'balindi-awards',
+    title: 'Balindi Awards',
+    year: '2026',
+    category: 'Plateforme de vote',
+    status: 'en-ligne',
+    description:
+      "Plateforme de vote en ligne pour l'élection miss/mister de la rencontre familiale Balindi : front statique, API Node/Express et Socket.IO pour les résultats en direct, plus une variante Cloudflare Workers.",
+    tags: ['Node.js', 'Express', 'Socket.IO', 'Cloudflare Workers'],
+    repo: 'https://github.com/Evijo30-max/balindi-awards',
+  },
+  {
+    id: 'voyage',
+    title: 'Voyage',
+    year: '2026',
+    category: 'Transport interurbain',
+    status: 'maquette',
+    description:
+      "Maquette front-end d'une plateforme de voyage en bus : réservation, suivi de colis, espace agence et tableau de bord. Interface uniquement — aucun back-end ni base de données.",
+    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Recharts'],
+    repo: 'https://github.com/Evijo30-max/voyage',
+  },
+]
+
+export const PROJECTS_PLANNED: Project[] = [
+  {
+    id: 'netpulse',
+    title: 'NetPulse',
+    year: 'à venir',
+    category: 'Supervision réseau',
+    status: 'en-conception',
+    description:
+      "Objectif : cartographier une topologie réseau et suivre l'état des liens en temps réel depuis une interface web.",
+    tags: ['Python', 'SNMP', 'React'],
+  },
+  {
+    id: 'tunnelforge',
+    title: 'TunnelForge',
+    year: 'à venir',
+    category: 'Sécurité',
+    status: 'en-conception',
+    description:
+      'Objectif : générer et gérer des tunnels WireGuard, avec rotation des clés et contrôle en ligne de commande.',
+    tags: ['WireGuard', 'Go', 'Linux'],
+  },
+  {
+    id: 'meshsense',
+    title: 'MeshSense',
+    year: 'à venir',
+    category: 'IoT / Edge',
+    status: 'en-conception',
+    description:
+      'Objectif : remonter la télémétrie de capteurs répartis sur un réseau maillé vers un tableau de bord.',
+    tags: ['Raspberry Pi', 'MQTT', 'Python'],
+  },
+  {
+    id: 'gridboard',
+    title: 'GridBoard',
+    year: 'à venir',
+    category: 'Web App',
+    status: 'en-conception',
+    description:
+      'Objectif : tableau de bord analytique modulaire, avec widgets temps réel et thème terminal.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+  },
+  {
+    id: 'netcli',
+    title: 'netcli',
+    year: 'à venir',
+    category: 'Outil dev',
+    status: 'en-conception',
+    description:
+      "Objectif : CLI d'automatisation réseau — audit de configuration, sauvegarde et déploiement sur plusieurs équipements.",
+    tags: ['Python', 'Netmiko', 'Click'],
+  },
+  {
+    id: 'homelab',
+    title: 'HomeLab',
+    year: 'à venir',
+    category: 'Infrastructure',
+    status: 'en-conception',
+    description:
+      "Objectif : documenter un lab personnel — virtualisation, DNS auto-hébergé, supervision et déploiement automatisé.",
+    tags: ['Proxmox', 'Docker', 'Ansible'],
   },
 ]
 
@@ -150,7 +195,7 @@ export type Collab = {
   category: string
   description: string
   tags: string[]
-  image: string
+  context: string
 }
 
 export const COLLAB: Collab[] = [
@@ -158,60 +203,55 @@ export const COLLAB: Collab[] = [
     id: 'carburflow',
     title: 'Carburflow',
     year: '2026',
-    category: 'Supervision et audit de carburant',
+    category: 'Supervision du carburant',
+    context: 'Stage CAMTEL',
     description:
-      'Outil de supervision temps réel qui cartographie les actions liées et visualise le flux de carburant de Camtel site par site.',
+      "Outil de suivi de la consommation de carburant par site, avec consolidation des relevés et visualisation de l'évolution.",
     tags: ['Python', 'Docker', 'React', 'PostgreSQL'],
-    image: '/project-network-monitor.png',
   },
   {
     id: 'gbl',
     title: 'GBLrecover',
-    year: 'ongoing',
-    category: 'Audit finance',
+    year: '2026',
+    category: 'Recouvrement des créances',
+    context: 'Stage CAMTEL',
     description:
-      'gestionnaire de portefeuille, créances avec interface de contrôle et d\'audit.',
-    tags: ['FastAPI', 'PostgreSQL', 'Docker', 'CLI'],
-    image: '/project-vpn.png',
+      "Outil de gestion des créances : suivi des portefeuilles, relances et tableau de bord d'audit.",
+    tags: ['FastAPI', 'PostgreSQL', 'Docker'],
   },
   {
     id: 'clubinfo',
     title: 'ClubInfo',
     year: '2026',
-    category: 'WEB',
+    category: 'Site vitrine',
+    context: "Club Informatique SUP'PTIC",
     description:
-      'Site vitrine du club Informatique de Supptic',
-    tags: ['Supabase', 'TypeScript', 'Vercel',],
-    image: '/project-iot.png',
+      "Site vitrine du club informatique de SUP'PTIC, réalisé en équipe.",
+    tags: ['TypeScript', 'Supabase', 'Vercel'],
   },
 ]
 
+export type TimelineItem = {
+  year: string
+  title: string
+  place: string
+  text: string
+}
 
-
-export const TIMELINE = [
+// Expériences uniquement : la scolarité est dans EDUCATION, les certifications dans CERTS.
+export const TIMELINE: TimelineItem[] = [
   {
     year: '2026',
     title: 'Stage — Ingénierie réseau',
-    place: 'Cameroon Telecommunications - CAMTEL',
-    text: 'Conception et Développement d\'une plateforme web d\'optimisation des ressources énergétiques et d\'une plateformes de recouvrement des créances.',
+    place: 'Cameroon Telecommunications (CAMTEL)',
+    text:
+      "Conception et développement d'une plateforme web d'optimisation des ressources énergétiques et d'un outil de recouvrement des créances.",
   },
   {
     year: '2025',
     title: 'Stage — Mécanique',
     place: 'Mbaho Automobile SARL',
-    text: 'Mécanique de base',
-  },
-  {
-    year: '2024-2026',
-    title: 'Cycle Ingénieur des Travaux des Télécommunications',
-    place: 'École nationale supérieur des postes, des télécommunications et des technologies de l\'informations et de la communications - SUP\'PTIC',
-    text: 'Deux premières années de familiarisations et d\'études globales des télécommunications.',
-  },
-  {
-    year: '2024',
-    title: 'Fin de formation secondaire',
-    place:'Cameroun',
-    text: 'Système éducatif Camerounais',
+    text: 'Mécanique de base en atelier.',
   },
   {
     year: '2023',
@@ -223,87 +263,89 @@ export const TIMELINE = [
     year: '2022',
     title: 'Premiers pas — Développement',
     place: 'Autodidacte',
-    text: 'Découverte de Python et du web, premiers scripts d\'automatisation.',
+    text: "Découverte de Python et du web, premiers scripts d'automatisation.",
   },
   {
     year: '2017',
-    title: 'Fin de formation primaire et maternelle',
-    place:'Cameroun / CSPLB "les coccinelles" International',
-    text: 'Système éducatif français... Malheureusement j\'ai aussi due vivre le décès de ms mère cette année',
+    title: 'Repère personnel',
+    place: 'Cameroun',
+    text: 'Décès de ma mère.',
   },
   {
     year: '2007',
-    title: 'Naissance du prodige',
-    place:'Cameroun',
-    text: 'Enfant au destin sûrement prometteur',
+    title: 'Naissance',
+    place: 'Cameroun',
+    text: 'Naissance au Cameroun.',
   },
 ]
 
-export const EDUCATION = [
+export type EducationItem = {
+  school: string
+  degree: string
+  period: string
+  detail: string
+}
+
+export const EDUCATION: EducationItem[] = [
   {
-    school: 'École nationale supérieur des postes, des télécommunications et des technologies de l\'informations et de la communications - SUP\'PTIC',
-    degree: 'Cycle Ingénieur des Travaux des Télécommunications  "Informatique des Réseaux"',
-    period: '2024 — En cours',
-    detail: 'Réseaux, systèmes, signal, protocoles et développement logiciel.',
+    school:
+      "École nationale supérieure des postes, des télécommunications et des technologies de l'information et de la communication — SUP'PTIC",
+    degree: "Cycle ingénieur des travaux des télécommunications — « Informatique des Réseaux »",
+    period: '2024 — en cours',
+    detail: 'Réseaux, systèmes, protocoles, traitement du signal et développement logiciel.',
   },
   {
-    school: 'Lycée classique d\'Abong-mbang',
-    degree: 'BACCALAUREAT "C" — Mathématiques, Physique, Chimie & Informatique',
+    school: "Lycée classique d'Abong-Mbang",
+    degree: 'Baccalauréat C — Mathématiques, sciences physiques',
     period: '2024',
-    detail: 'Fondations scientifiques solides',
+    detail: 'Série scientifique.',
   },
   {
-    school: 'Lycée classique d\'Abong-mbang',
-    degree: 'PROBATOIRE "C" — Mathématiques, Physique, Chimie & Informatique',
+    school: "Lycée classique d'Abong-Mbang",
+    degree: 'Probatoire C — Mathématiques, sciences physiques',
     period: '2023',
-    detail: 'rigueur analytique et algorithmique',
+    detail: 'Série scientifique.',
   },
   {
-    school: 'Lycée classique d\'Abong-mbang',
-    degree: 'BEPC — chinois/latin',
+    school: "Lycée classique d'Abong-Mbang",
+    degree: 'BEPC — Chinois, latin',
     period: '2021',
-    detail: 'Brevet d\'Etude du Premier Cycle... 2eme langue = CHINOIS & LATIN',
+    detail: "Brevet d'études du premier cycle, avec chinois et latin en langues vivantes.",
   },
   {
-    school: 'Complexe Scolaire Internationnal Privé Laïc Bilingue "les COCCINELLES"',
-    degree: 'CEP',
-    period: '2023',
-    detail: 'Certificat d\'Etudes Primaires',
-  }
+    school: 'Complexe Scolaire International Privé Laïc Bilingue « Les Coccinelles »',
+    degree: "CEP — Certificat d'études primaires",
+    period: '2017 (à confirmer)',
+    detail: 'Fin du cycle primaire.',
+  },
 ]
 
+// Relevé le 2 décembre 2026 sur github.com/Evijo30-max (8 dépôts publics, 5 étoiles).
 export const GITHUB_STATS = [
-  { label: 'Repositories', value: 7 },
-  { label: 'Commits (an)', value: 43 },
-  { label: 'Stars', value: 2 },
-  { label: 'Pull Requests', value: 1 },
+  { label: 'Dépôts publics', value: 8 },
+  { label: 'Étoiles reçues', value: 5 },
 ]
 
-export const LAB_ITEMS = [
-  { title: 'Packet Visualizer', tag: 'canvas', text: 'Animation de flux de paquets sur un graphe.' },
-  { title: 'ASCII Cam', tag: 'webgl', text: 'Rendu vidéo en art ASCII temps réel.' },
-  { title: 'Subnet Calc', tag: 'tool', text: 'Calculateur de sous-réseaux instantané.' },
-  { title: 'Latency Map', tag: 'data', text: 'Carte de latence entre datacenters.' },
-]
+export const GITHUB_PROFILE = 'https://github.com/Evijo30-max'
 
 export const SERVICES = [
   {
     id: '01',
-    title: 'Architecture Réseau',
-    text: 'Conception, segmentation et sécurisation d\'infrastructures réseau performantes et scalables.',
-    points: ['Topologie & routage', 'VLAN / VPN', 'Supervision', 'Haute disponibilité'],
+    title: 'Architecture réseau',
+    text: "Conception, segmentation et sécurisation d'infrastructures réseau.",
+    points: ['Topologie & routage', 'VLAN / VPN', 'Supervision', 'Documentation'],
   },
   {
     id: '02',
-    title: 'Développement Web',
-    text: 'Applications web modernes, rapides et accessibles, du front-end à l\'API.',
-    points: ['Next.js / React', 'API & back-end', 'UI temps réel', 'Performance'],
+    title: 'Développement web',
+    text: 'Applications web et API, du front-end au back-end.',
+    points: ['Next.js / React', 'Django / API REST', 'Interfaces temps réel', 'Performance'],
   },
   {
     id: '03',
-    title: 'SysAdmin & Automation',
-    text: 'Administration système Linux et automatisation des tâches et déploiements.',
-    points: ['Linux / Docker', 'Ansible / scripts', 'CI/CD', 'Monitoring'],
+    title: "Systèmes & automatisation",
+    text: 'Administration Linux et automatisation des tâches et des déploiements.',
+    points: ['Linux / Docker', 'Scripts Python & Bash', 'Git / CI', 'Monitoring'],
   },
 ]
 
@@ -311,54 +353,45 @@ export const TESTIMONIALS = [
   {
     quote:
       'Rigoureux et curieux, il comprend et assimile vite le problème et propose un correctif viable. Rare et précieux.',
-    author: 'NGAHIBI ABBE Alain Didier ',
-    role: 'Tuteur de stage & Ingénieur de conception des Télécommunications',
+    author: 'NGAHIBI ABBE Alain Didier',
+    role: 'Tuteur de stage & ingénieur de conception des télécommunications',
   },
   {
     quote:
-      'Une capacité d\'automatisation impressionnante. Il transforme les corvées en scripts élégants.',
+      "Une capacité d'automatisation impressionnante. Il transforme les corvées en scripts élégants.",
     author: 'NJIMONGBA Abdoul Rahim',
-    role: 'Chef de projet - Club Informatique Sup\'ptic',
+    role: "Chef de projet — Club Informatique SUP'PTIC",
+  },
+  {
+    quote: 'Autonome, méthodique et toujours prêt à creuser un protocole jusqu’au bout.',
+    author: 'M. SASSA Therence',
+    role: "Enseignant SUP'PTIC",
   },
   {
     quote:
-      'Autonome, méthodique et toujours prêt à creuser un protocole jusqu\'au bout.',
-    author: 'Mr SASSA Therence',
-    role: 'Enseignant SUP\'PTIC',
-  },
-  {
-    quote:
-      'Perséverant, Rigoureux, Intellectuellement assis, il va au bout des choses et de lâches rien lorsqu\'il croit tenir une mine d\'or dans la main',
+      'Persévérant et rigoureux : il va au bout des choses et ne lâche rien lorsqu’il croit tenir une piste.',
     author: 'Mlle NJANTOU MBAHO Marie Juliette',
-    role: 'Conseillère & actionnaire "QG Bar"',
+    role: 'Conseillère & actionnaire « QG Bar »',
   },
   {
-    quote:
-      'Attentif, Toujours prêt à apprendre',
-    author: 'Mr MBAHO Lezin Gilbert',
+    quote: 'Attentif, toujours prêt à apprendre.',
+    author: 'M. MBAHO Lezin Gilbert',
     role: 'PDG Mbaho Automobile',
   },
 ]
 
-export const POSTS = [
-  { title: 'Comprendre BGP en 10 minutes', read: '6 min', tag: 'Réseaux', date: 'Août 2025' },
-  { title: 'Automatiser Cisco avec Python & Netmiko', read: '9 min', tag: 'Automation', date: 'Juin 2025' },
-  { title: 'Mon HomeLab : architecture complète', read: '12 min', tag: 'Infra', date: 'Avr. 2025' },
-]
-
+// Statuts à confirmer : aucune certification obtenue à ce jour (voir AUDIT.md, Q13).
 export const CERTS = [
-  { name: 'CCNA-Datacom', org: 'Cisco', status: 'En cours' },
-  { name: 'CCNA-Wlan', org: 'Cisco', status: 'En cours' },
-  { name: 'Linux Essentials', org: 'LPI', status: 'En cours' },
-  { name: 'Network+', org: 'CompTIA', status: 'En cours' },
-  { name: 'Python (PCAP)', org: 'OpenEDG', status: 'En cours' },
-  { name: 'AWS Cloud', org: 'Amazon', status: 'En cours' },
-  { name: 'Security+', org: 'CompTIA', status: 'En cours' },
+  { name: 'CCNA — Datacom', org: 'Cisco', status: 'À confirmer' },
+  { name: 'CCNA — WLAN', org: 'Cisco', status: 'À confirmer' },
+  { name: 'Linux Essentials', org: 'LPI', status: 'À confirmer' },
+  { name: 'Network+', org: 'CompTIA', status: 'À confirmer' },
+  { name: 'Python (PCAP)', org: 'OpenEDG', status: 'À confirmer' },
+  { name: 'AWS Cloud', org: 'Amazon', status: 'À confirmer' },
+  { name: 'Security+', org: 'CompTIA', status: 'À confirmer' },
 ]
 
 export const SOCIALS = [
-  { label: 'GitHub', href: 'https://github.com/Evijo30-max/' },
-  { label: 'LinkedIn', href: 'https://linkedin/' },
-  { label: 'Email', href: 'mailto:evijoevijo371@gmail.com   ' },
-  { label: 'Twitter', href: '#' },
+  { label: 'GitHub', href: 'https://github.com/Evijo30-max' },
+  { label: 'Email', href: 'mailto:evijoevijo371@gmail.com' },
 ]

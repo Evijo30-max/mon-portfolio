@@ -56,9 +56,9 @@ export function About() {
 
           <div className="mt-12 grid grid-cols-2 gap-8 border-t border-border pt-8 sm:grid-cols-4">
             {[
+              { k: '4', v: 'projets' },
+              { k: '6', v: 'en conception' },
               { k: '19', v: 'ans' },
-              { k: '8', v: 'projets' },
-              { k: '2', v: 'certifications' },
               { k: '∞', v: 'curiosité' },
             ].map((s, i) => (
               <Reveal key={s.v} delay={i * 0.08}>

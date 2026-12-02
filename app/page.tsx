@@ -14,10 +14,10 @@ import { Projects } from '@/components/projects'
 import { Collab } from '@/components/collab'
 import { GithubStats } from '@/components/github-stats'
 import { Timeline } from '@/components/timeline'
-import { Lab } from '@/components/lab'
+import { Education } from '@/components/education'
+import { Certifications } from '@/components/certifications'
 import { Services } from '@/components/services'
 import { Testimonials } from '@/components/testimonials'
-import { WritingCerts } from '@/components/writing-certs'
 import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
 
@@ -40,10 +40,10 @@ export default function Home() {
         <Collab />
         <GithubStats />
         <Timeline />
-        <Lab />
+        <Education />
+        <Certifications />
         <Services />
         <Testimonials />
-        <WritingCerts />
         <Contact />
       </main>
       <Footer />

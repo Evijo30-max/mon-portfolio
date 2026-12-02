@@ -32,7 +32,6 @@ export const metadata: Metadata = {
   title: 'ERIC EVINA M. — Élève Ingénieur Télécom & Développeur',
   description:
     'Portfolio d\'un élève ingénieur télécom et jeune développeur. Réseaux, code, systèmes. Un terminal réseau vivant.',
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {

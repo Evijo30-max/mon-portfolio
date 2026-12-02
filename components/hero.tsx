@@ -106,7 +106,7 @@ export function Hero({ ready }: { ready: boolean }) {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.3em] text-muted md:px-12">
-        <span>France · GMT+1</span>
+        <span>Douala, Cameroun · GMT+1</span>
         <a href="#about" data-cursor="scroll" className="flex items-center gap-2 text-offwhite">
           <span>Scroll</span>
           <motion.span

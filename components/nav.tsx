@@ -62,14 +62,16 @@ export function Nav() {
                     onClick={() => setOpen(false)}
                     className="group flex items-baseline gap-6 py-4 md:py-6"
                   >
-                    <motion.span
-                      initial={{ y: 60, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-mono text-xs text-phosphor"
-                    >
-                      {link.index}
-                    </motion.span>
+                    {link.index ? (
+                      <motion.span
+                        initial={{ y: 60, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        className="font-mono text-xs text-phosphor"
+                      >
+                        {link.index}
+                      </motion.span>
+                    ) : null}
                     <span className="overflow-hidden">
                       <motion.span
                         initial={{ y: '110%' }}

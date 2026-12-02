@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
-import { GITHUB_STATS } from '@/lib/data'
+import { GITHUB_PROFILE, GITHUB_STATS } from '@/lib/data'
 
 function Counter({ value }: { value: number }) {
   const [display, setDisplay] = useState(0)
@@ -41,35 +40,14 @@ function Counter({ value }: { value: number }) {
   )
 }
 
-// deterministic pseudo-random for contribution grid (avoids hydration mismatch)
-function level(i: number) {
-  const v = (Math.sin(i * 12.9898) * 43758.5453) % 1
-  const abs = Math.abs(v)
-  if (abs > 0.82) return 4
-  if (abs > 0.62) return 3
-  if (abs > 0.4) return 2
-  if (abs > 0.2) return 1
-  return 0
-}
-
-const CELL_COLORS = [
-  'rgba(242,242,237,0.05)',
-  'rgba(0,230,140,0.25)',
-  'rgba(0,230,140,0.45)',
-  'rgba(0,230,140,0.7)',
-  'rgba(0,230,140,1)',
-]
-
 export function GithubStats() {
-  const cells = Array.from({ length: 7 * 26 }, (_, i) => i)
-
   return (
     <section className="relative border-y border-border bg-charcoal-2">
       <div className="mx-auto max-w-[1600px] px-6 py-20 md:px-12 md:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <div className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-phosphor">
-              <span className="text-amber">//</span> activité git
+              <span className="text-amber">//</span> activité github
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-8">
               {GITHUB_STATS.map((s) => (
@@ -85,35 +63,20 @@ export function GithubStats() {
             </div>
           </div>
 
-          <div className="lg:col-span-8">
-            <div className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
-              1 240 contributions cette année
-            </div>
-            <div className="no-scrollbar overflow-x-auto">
-              <div
-                className="grid w-max grid-flow-col gap-1"
-                style={{ gridTemplateRows: 'repeat(7, minmax(0, 1fr))' }}
-              >
-                {cells.map((i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ opacity: 0, scale: 0.4 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: (i % 26) * 0.012, duration: 0.3 }}
-                    className="h-3 w-3 rounded-[3px] md:h-3.5 md:w-3.5"
-                    style={{ background: CELL_COLORS[level(i)] }}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="mt-4 flex items-center justify-end gap-2 font-mono text-[10px] text-muted">
-              <span>moins</span>
-              {CELL_COLORS.map((c, i) => (
-                <span key={i} className="h-3 w-3 rounded-[3px]" style={{ background: c }} />
-              ))}
-              <span>plus</span>
-            </div>
+          <div className="flex flex-col justify-end gap-4 lg:col-span-7">
+            <p className="max-w-lg text-sm leading-relaxed text-muted">
+              Compteurs relevés sur le profil public le 2 décembre 2026. L’activité complète,
+              dépôt par dépôt, se lit directement sur GitHub.
+            </p>
+            <a
+              href={GITHUB_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="github"
+              className="w-fit rounded-full border border-border px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-offwhite transition-colors duration-300 hover:border-phosphor hover:text-phosphor"
+            >
+              github.com/Evijo30-max ↗
+            </a>
           </div>
         </div>
       </div>
