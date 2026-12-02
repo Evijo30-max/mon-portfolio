@@ -49,13 +49,22 @@ export function Collab() {
               <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
                 {collab.context}
               </span>
+              <a
+                href={collab.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="dépôt"
+                className="font-mono text-[10px] uppercase tracking-widest text-muted underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
+              >
+                Dépôt de {collab.owner} ↗
+              </a>
             </div>
           </motion.div>
         ))}
       </div>
 
       <p className="mt-8 max-w-2xl font-mono text-[10px] uppercase tracking-widest text-muted">
-        Projets réalisés en stage ou en équipe — code non public
+        Projets en équipe : j'y suis contributeur, le dépôt appartient à un autre membre.
       </p>
     </section>
   )

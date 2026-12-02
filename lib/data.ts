@@ -64,6 +64,7 @@ export type ProjectStatus =
   | 'en-ligne'
   | 'maquette'
   | 'academique'
+  | 'prive'
   | 'en-conception'
 
 export type Project = {
@@ -111,6 +112,7 @@ export const PROJECTS: Project[] = [
       "Plateforme de vote en ligne pour l'élection miss/mister de la rencontre familiale Balindi : front statique, API Node/Express et Socket.IO pour les résultats en direct, plus une variante Cloudflare Workers.",
     tags: ['Node.js', 'Express', 'Socket.IO', 'Cloudflare Workers'],
     repo: 'https://github.com/Evijo30-max/balindi-awards',
+    demo: 'https://balindis-awards.balindi.workers.dev',
   },
   {
     id: 'voyage',
@@ -122,6 +124,38 @@ export const PROJECTS: Project[] = [
       "Maquette front-end d'une plateforme de voyage en bus : réservation, suivi de colis, espace agence et tableau de bord. Interface uniquement — aucun back-end ni base de données.",
     tags: ['Next.js', 'TypeScript', 'Tailwind', 'Recharts'],
     repo: 'https://github.com/Evijo30-max/voyage',
+  },
+  {
+    id: 'laundryservice',
+    title: 'Laundry Service',
+    year: '2026',
+    category: 'Blanchisserie',
+    status: 'prive',
+    description:
+      "Application de gestion d'une blanchisserie. Le dépôt est privé : cette fiche sert d'étude de cas, le code n'est pas public.",
+    tags: [],
+  },
+  {
+    id: 'camtrustbank',
+    title: 'CamTrustBank',
+    year: '2025',
+    category: 'TP réseau & sécurité',
+    status: 'academique',
+    description:
+      "Travaux pratiques en binôme sur « ce qui circule en clair » : configurations Cisco de trois routeurs, captures Wireshark (ARP, DHCP, DNS, TCP, HTTP/HTTPS, FTP, Telnet/SSH, SNMP) et rapport d'analyse.",
+    tags: ['Cisco IOS', 'Wireshark', 'EVE-NG', 'Python'],
+    repo: 'https://github.com/Evijo30-max/CamTrustBank',
+  },
+  {
+    id: 'terraform-aws',
+    title: 'Terraform AWS',
+    year: '2026',
+    category: 'TP infrastructure as code',
+    status: 'academique',
+    description:
+      'Travaux pratiques en groupe : VPC AWS avec sous-réseaux publics et privés, instances EC2 et load balancer, entièrement décrits en Terraform.',
+    tags: ['Terraform', 'HCL', 'AWS'],
+    repo: 'https://github.com/Evijo30-max/terraform-aws',
   },
 ]
 
@@ -135,6 +169,7 @@ export const PROJECTS_PLANNED: Project[] = [
     description:
       "Objectif : cartographier une topologie réseau et suivre l'état des liens en temps réel depuis une interface web.",
     tags: ['Python', 'SNMP', 'React'],
+    repo: 'https://github.com/Evijo30-max/netpulse',
   },
   {
     id: 'tunnelforge',
@@ -145,6 +180,7 @@ export const PROJECTS_PLANNED: Project[] = [
     description:
       'Objectif : générer et gérer des tunnels WireGuard, avec rotation des clés et contrôle en ligne de commande.',
     tags: ['WireGuard', 'Go', 'Linux'],
+    repo: 'https://github.com/Evijo30-max/tunnelforge',
   },
   {
     id: 'meshsense',
@@ -155,6 +191,7 @@ export const PROJECTS_PLANNED: Project[] = [
     description:
       'Objectif : remonter la télémétrie de capteurs répartis sur un réseau maillé vers un tableau de bord.',
     tags: ['Raspberry Pi', 'MQTT', 'Python'],
+    repo: 'https://github.com/Evijo30-max/meshsense',
   },
   {
     id: 'gridboard',
@@ -165,6 +202,7 @@ export const PROJECTS_PLANNED: Project[] = [
     description:
       'Objectif : tableau de bord analytique modulaire, avec widgets temps réel et thème terminal.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+    repo: 'https://github.com/Evijo30-max/gridboard',
   },
   {
     id: 'netcli',
@@ -175,6 +213,7 @@ export const PROJECTS_PLANNED: Project[] = [
     description:
       "Objectif : CLI d'automatisation réseau — audit de configuration, sauvegarde et déploiement sur plusieurs équipements.",
     tags: ['Python', 'Netmiko', 'Click'],
+    repo: 'https://github.com/Evijo30-max/netcli',
   },
   {
     id: 'homelab',
@@ -185,6 +224,7 @@ export const PROJECTS_PLANNED: Project[] = [
     description:
       "Objectif : documenter un lab personnel — virtualisation, DNS auto-hébergé, supervision et déploiement automatisé.",
     tags: ['Proxmox', 'Docker', 'Ansible'],
+    repo: 'https://github.com/Evijo30-max/homelab',
   },
 ]
 
@@ -196,6 +236,8 @@ export type Collab = {
   description: string
   tags: string[]
   context: string
+  repo: string
+  owner: string
 }
 
 export const COLLAB: Collab[] = [
@@ -205,6 +247,8 @@ export const COLLAB: Collab[] = [
     year: '2026',
     category: 'Supervision du carburant',
     context: 'Stage CAMTEL',
+    owner: 'nkoumougrinnel',
+    repo: 'https://github.com/nkoumougrinnel/Carburflow',
     description:
       "Outil de suivi de la consommation de carburant par site, avec consolidation des relevés et visualisation de l'évolution.",
     tags: ['Python', 'Docker', 'React', 'PostgreSQL'],
@@ -215,6 +259,8 @@ export const COLLAB: Collab[] = [
     year: '2026',
     category: 'Recouvrement des créances',
     context: 'Stage CAMTEL',
+    owner: 'DanielBeni-tech',
+    repo: 'https://github.com/DanielBeni-tech/gblrecover',
     description:
       "Outil de gestion des créances : suivi des portefeuilles, relances et tableau de bord d'audit.",
     tags: ['FastAPI', 'PostgreSQL', 'Docker'],
@@ -225,6 +271,8 @@ export const COLLAB: Collab[] = [
     year: '2026',
     category: 'Site vitrine',
     context: "Club Informatique SUP'PTIC",
+    owner: 'DanielBeni-tech',
+    repo: 'https://github.com/DanielBeni-tech/clubinfo',
     description:
       "Site vitrine du club informatique de SUP'PTIC, réalisé en équipe.",
     tags: ['TypeScript', 'Supabase', 'Vercel'],
@@ -265,18 +313,6 @@ export const TIMELINE: TimelineItem[] = [
     place: 'Autodidacte',
     text: "Découverte de Python et du web, premiers scripts d'automatisation.",
   },
-  {
-    year: '2017',
-    title: 'Repère personnel',
-    place: 'Cameroun',
-    text: 'Décès de ma mère.',
-  },
-  {
-    year: '2007',
-    title: 'Naissance',
-    place: 'Cameroun',
-    text: 'Naissance au Cameroun.',
-  },
 ]
 
 export type EducationItem = {
@@ -315,14 +351,14 @@ export const EDUCATION: EducationItem[] = [
   {
     school: 'Complexe Scolaire International Privé Laïc Bilingue « Les Coccinelles »',
     degree: "CEP — Certificat d'études primaires",
-    period: '2017 (à confirmer)',
+    period: '2017',
     detail: 'Fin du cycle primaire.',
   },
 ]
 
-// Relevé le 2 décembre 2026 sur github.com/Evijo30-max (8 dépôts publics, 5 étoiles).
+// Relevé le 2 décembre 2026 sur github.com/Evijo30-max (14 dépôts publics, 5 étoiles).
 export const GITHUB_STATS = [
-  { label: 'Dépôts publics', value: 8 },
+  { label: 'Dépôts publics', value: 14 },
   { label: 'Étoiles reçues', value: 5 },
 ]
 
@@ -393,5 +429,7 @@ export const CERTS = [
 
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/Evijo30-max' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/eric-evina-mbaho-a00256401' },
+  { label: 'X', href: 'https://x.com/Evijo30' },
   { label: 'Email', href: 'mailto:evijoevijo371@gmail.com' },
 ]

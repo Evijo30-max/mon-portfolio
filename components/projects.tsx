@@ -9,6 +9,7 @@ const STATUS_LABEL: Record<Project['status'], string> = {
   'en-ligne': 'En ligne',
   maquette: 'Maquette front-end',
   academique: 'Travail académique',
+  prive: 'Dépôt privé',
   'en-conception': 'En conception',
 }
 
@@ -35,53 +36,66 @@ export function Projects() {
       />
 
       <div className="border-t border-border">
-        {PROJECTS.map((project, i) => (
-          <motion.a
-            key={project.id}
-            href={project.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="dépôt"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ delay: i * 0.05, duration: 0.6 }}
-            className="group flex flex-col gap-4 border-b border-border py-8 md:flex-row md:items-start md:justify-between md:gap-10"
-          >
-            <div className="flex items-baseline gap-4 md:gap-8">
-              <span className="font-mono text-xs text-phosphor md:text-sm">0{i + 1}</span>
-              <div>
-                <h3 className="font-display text-3xl uppercase tracking-tight text-offwhite transition-colors duration-300 group-hover:text-phosphor sm:text-4xl md:text-6xl">
-                  {project.title}
-                </h3>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                  {project.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-phosphor"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+        {PROJECTS.map((project, i) => {
+          const Card = project.repo ? 'a' : 'div'
+          return (
+            <Card
+              key={project.id}
+              {...(project.repo
+                ? { href: project.repo, target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+              data-cursor={project.repo ? 'dépôt' : undefined}
+              className="group flex flex-col gap-4 border-b border-border py-8 md:flex-row md:items-start md:justify-between md:gap-10"
+            >
+              <div className="flex items-baseline gap-4 md:gap-8">
+                <span className="font-mono text-xs text-phosphor md:text-sm">0{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-3xl uppercase tracking-tight text-offwhite transition-colors duration-300 group-hover:text-phosphor sm:text-4xl md:text-6xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-phosphor"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex shrink-0 flex-col gap-2 pl-8 md:items-end md:pl-0 md:text-right">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                {project.category}
-              </span>
-              <span className="font-mono text-xs text-amber">{project.year}</span>
-              <Status status={project.status} />
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted transition-colors group-hover:text-phosphor">
-                Voir le dépôt ↗
-              </span>
-            </div>
-          </motion.a>
-        ))}
+              <div className="flex shrink-0 flex-col gap-2 pl-8 md:items-end md:pl-0 md:text-right">
+                <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                  {project.category}
+                </span>
+                <span className="font-mono text-xs text-amber">{project.year}</span>
+                <Status status={project.status} />
+                {project.repo && (
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted transition-colors group-hover:text-phosphor">
+                    Voir le dépôt ↗
+                  </span>
+                )}
+                {project.demo && (
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
+                    >
+                      Voir la démo ↗
+                    </a>
+                  </span>
+                )}
+              </div>
+            </Card>
+          )
+        })}
       </div>
 
       <div className="mt-24">
@@ -90,7 +104,7 @@ export function Projects() {
             En conception
           </h3>
           <p className="max-w-xl font-mono text-[10px] uppercase tracking-widest text-muted">
-            Dépôts en préparation — pas de démo, pas de capture
+            Dépôts publics — cadrage et squelette, pas de démo
           </p>
         </div>
 
@@ -116,15 +130,27 @@ export function Projects() {
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-muted">{project.description}</p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-muted"
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[10px] uppercase tracking-widest text-muted underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
                   >
-                    {tag}
-                  </span>
-                ))}
+                    Voir le dépôt ↗
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}
