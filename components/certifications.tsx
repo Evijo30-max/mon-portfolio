@@ -1,21 +1,22 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { CERTS } from '@/lib/data'
+import { useContent } from './content-context'
 import { SectionHeading } from './section-heading'
 
 export function Certifications() {
+  const { certifications: CERTS, headings, profile } = useContent()
   return (
     <section
       id="certifications"
       className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40"
     >
-      <SectionHeading index="07" label="Statut réel de chaque certification" title="Formations" />
+      <SectionHeading index="07" label={headings.certifications.label} title={headings.certifications.title} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CERTS.map((cert, i) => (
           <motion.div
-            key={cert.name}
+            key={`${cert.name}-${i}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -28,8 +29,20 @@ export function Certifications() {
               </span>
               <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-muted" aria-hidden="true" />
             </div>
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs text-muted">{cert.org}</span>
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-mono text-xs text-muted">
+                {cert.org}
+                {cert.link && (
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-3 text-phosphor underline decoration-border underline-offset-4"
+                  >
+                    vérifier ↗
+                  </a>
+                )}
+              </span>
               <span className="font-mono text-[12px] uppercase tracking-widest text-amber">
                 {cert.status}
               </span>
@@ -38,9 +51,11 @@ export function Certifications() {
         ))}
       </div>
 
-      <p className="mt-8 max-w-2xl font-mono text-[12px] uppercase tracking-widest text-muted">
-        Aucune certification obtenue à ce jour — statuts à confirmer
-      </p>
+      {profile.certificationsNote && (
+        <p className="mt-8 max-w-2xl font-mono text-[12px] uppercase tracking-widest text-muted">
+          {profile.certificationsNote}
+        </p>
+      )}
     </section>
   )
 }

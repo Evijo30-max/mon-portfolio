@@ -3,25 +3,23 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { ParticleNetwork } from './particle-network'
+import { useContent } from './content-context'
 
-const NAME = 'ERIC EVINA MBAHO'
-const WORDS = NAME.split(' ')
-const charIndex = (wi: number, ci: number) =>
-  WORDS.slice(0, wi).reduce((acc, w) => acc + w.length + 1, 0) + ci
-const ROLE = 'Élève Ingénieur Télécom & Développeur'
+const charIndex = (words: string[], wi: number, ci: number) =>
+  words.slice(0, wi).reduce((acc, w) => acc + w.length + 1, 0) + ci
 
-function TypeLine({ start }: { start: boolean }) {
+function TypeLine({ start, role }: { start: boolean; role: string }) {
   const [text, setText] = useState('')
   useEffect(() => {
     if (!start) return
     let i = 0
     const id = setInterval(() => {
       i++
-      setText(ROLE.slice(0, i))
-      if (i >= ROLE.length) clearInterval(id)
+      setText(role.slice(0, i))
+      if (i >= role.length) clearInterval(id)
     }, 45)
     return () => clearInterval(id)
-  }, [start])
+  }, [start, role])
 
   return (
     <span className="font-mono text-sm text-offwhite/80 md:text-base">
@@ -32,6 +30,9 @@ function TypeLine({ start }: { start: boolean }) {
 }
 
 export function Hero({ ready }: { ready: boolean }) {
+  const { profile } = useContent()
+  const NAME = profile.name.trim().toUpperCase()
+  const WORDS = NAME.split(/\s+/)
   const [typed, setTyped] = useState(false)
 
   return (
@@ -47,16 +48,16 @@ export function Hero({ ready }: { ready: boolean }) {
       <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center px-6 md:px-12">
         <div className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-phosphor">
           <span className="h-2 w-2 animate-pulse rounded-full bg-phosphor shadow-[0_0_10px_#00e68c]" />
-          Portfolio — 2026
+          {profile.heroBadge}
         </div>
 
         <h1 className="font-display text-[clamp(3.5rem,17vw,15rem)] uppercase leading-[0.8] tracking-tight text-offwhite">
-          <span className="sr-only">{NAME} — élève ingénieur des travaux de télécommunications & développeur réseaux</span>
+          <span className="sr-only">{profile.name} — {profile.role}</span>
           <span aria-hidden="true" className="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-8">
             {WORDS.map((word, wi) => (
               <span key={wi} className="flex">
                 {word.split('').map((char, ci) => {
-                  const i = charIndex(wi, ci)
+                  const i = charIndex(WORDS, wi, ci)
                   return (
                     <motion.span
                       key={ci}
@@ -71,7 +72,7 @@ export function Hero({ ready }: { ready: boolean }) {
                         mass: 0.7,
                       }}
                       onAnimationComplete={() => {
-                        if (i === NAME.length - 1) setTyped(true)
+                        if (i === charIndex(WORDS, WORDS.length - 1, WORDS[WORDS.length - 1].length - 1)) setTyped(true)
                       }}
                     >
                       <motion.span
@@ -101,7 +102,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-md">
-            <TypeLine start={typed} />
+            <TypeLine start={typed} role={profile.role} />
           </div>
           <motion.p
             initial={{ opacity: 0 }}
@@ -109,14 +110,13 @@ export function Hero({ ready }: { ready: boolean }) {
             transition={{ delay: 0.4 }}
             className="max-w-xs text-sm leading-relaxed text-muted"
           >
-            Je construis des réseaux fiables et des interfaces vivantes. Entre la couche
-            physique et l'application, tout est signal.
+            {profile.tagline}
           </motion.p>
         </div>
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 font-mono text-[12px] uppercase tracking-[0.3em] text-muted md:px-12">
-        <span>Yaoundé, Cameroun · GMT+1</span>
+        <span>{profile.location}</span>
         <a href="#about" data-cursor="scroll" className="flex items-center gap-2 text-offwhite">
           <span>Scroll</span>
           <motion.span
@@ -127,7 +127,7 @@ export function Hero({ ready }: { ready: boolean }) {
             ↓
           </motion.span>
         </a>
-        <span>Disponible pour missions</span>
+        <span>{profile.availability}</span>
       </div>
     </section>
   )

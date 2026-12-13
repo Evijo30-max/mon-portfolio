@@ -1,0 +1,851 @@
+{
+  "profile": {
+    "name": "ERIC EVINA MBAHO",
+    "shortName": "Evijo 30",
+    "role": "Élève Ingénieur Télécom & Développeur",
+    "heroBadge": "Portfolio — 2026",
+    "tagline": "Je construis des réseaux fiables et des interfaces vivantes. Entre la couche physique et l'application, tout est signal.",
+    "location": "Yaoundé, Cameroun · GMT+1",
+    "availability": "Disponible pour missions",
+    "portrait": "/portraitMe.jpeg",
+    "portraitCaption": "Eric Evina Mbaho",
+    "aboutLead": "Je suis un élève ingénieur en télécommunications (Informatique des Réseaux), passionné par tout ce qui transporte l'information — des [[protocoles réseau]] aux {{interfaces web}}.",
+    "aboutText": "Le jour, je conçois des topologies, j'automatise des équipements et je plonge dans les couches OSI. La nuit, j'écris du code : des outils, des dashboards, des expériences. Ma conviction : un bon ingénieur réseau qui sait coder est imbattable.",
+    "aboutStats": [
+      {
+        "value": "4",
+        "label": "projets"
+      },
+      {
+        "value": "6",
+        "label": "en conception"
+      },
+      {
+        "value": "19",
+        "label": "ans"
+      },
+      {
+        "value": "∞",
+        "label": "curiosité"
+      }
+    ],
+    "email": "evijoevijo371@gmail.com",
+    "cv": "",
+    "footerOwner": "Portfolio d'Eric Evina Mbaho",
+    "footerTag": "[All for my mum]",
+    "certificationsNote": "Aucune certification obtenue à ce jour — statuts à confirmer"
+  },
+  "headings": {
+    "about": {
+      "label": "Qui suis-je",
+      "title": "À propos"
+    },
+    "skills": {
+      "label": "Ce que je maîtrise",
+      "title": "Compétences"
+    },
+    "projects": {
+      "label": "Ce qui existe, avec son dépôt",
+      "title": "Projets"
+    },
+    "planned": {
+      "label": "Dépôts publics — cadrage et squelette, pas de démo",
+      "title": "En conception"
+    },
+    "collab": {
+      "label": "Où mon expertise a été sollicitée",
+      "title": "Collaborations"
+    },
+    "timeline": {
+      "label": "Le chemin parcouru",
+      "title": "Parcours"
+    },
+    "education": {
+      "label": "Diplômes et cursus",
+      "title": "Éducation"
+    },
+    "certifications": {
+      "label": "Statut réel de chaque certification",
+      "title": "Formations"
+    },
+    "services": {
+      "label": "Comment je peux aider",
+      "title": "Services"
+    }
+  },
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/Evijo30-max"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/eric-evina-mbaho-a00256401"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/Evijo30"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:evijoevijo371@gmail.com"
+    },
+    {
+      "label": "WhatsApp",
+      "href": ""
+    },
+    {
+      "label": "Telegram",
+      "href": ""
+    },
+    {
+      "label": "Discord",
+      "href": ""
+    },
+    {
+      "label": "Facebook",
+      "href": ""
+    },
+    {
+      "label": "Instagram",
+      "href": ""
+    },
+    {
+      "label": "TikTok",
+      "href": ""
+    },
+    {
+      "label": "Snapchat",
+      "href": ""
+    },
+    {
+      "label": "Threads",
+      "href": ""
+    },
+    {
+      "label": "Bluesky",
+      "href": ""
+    },
+    {
+      "label": "Mastodon",
+      "href": ""
+    },
+    {
+      "label": "Reddit",
+      "href": ""
+    },
+    {
+      "label": "Pinterest",
+      "href": ""
+    },
+    {
+      "label": "YouTube",
+      "href": ""
+    },
+    {
+      "label": "Twitch",
+      "href": ""
+    },
+    {
+      "label": "GitLab",
+      "href": ""
+    },
+    {
+      "label": "Stack Overflow",
+      "href": ""
+    },
+    {
+      "label": "Dev.to",
+      "href": ""
+    },
+    {
+      "label": "Medium",
+      "href": ""
+    },
+    {
+      "label": "Hashnode",
+      "href": ""
+    },
+    {
+      "label": "CodePen",
+      "href": ""
+    },
+    {
+      "label": "Hugging Face",
+      "href": ""
+    },
+    {
+      "label": "Kaggle",
+      "href": ""
+    },
+    {
+      "label": "LeetCode",
+      "href": ""
+    },
+    {
+      "label": "TryHackMe",
+      "href": ""
+    },
+    {
+      "label": "Hack The Box",
+      "href": ""
+    },
+    {
+      "label": "Root-Me",
+      "href": ""
+    },
+    {
+      "label": "Credly",
+      "href": ""
+    },
+    {
+      "label": "Behance",
+      "href": ""
+    },
+    {
+      "label": "Dribbble",
+      "href": ""
+    }
+  ],
+  "projects": [
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/dailymobile",
+      "hidden": false,
+      "id": "dailymobile",
+      "title": "DailyMobile",
+      "year": "2026",
+      "category": "Boutique & atelier",
+      "status": "en-developpement",
+      "description": "Application de boutique et de gestion d'atelier : catalogue de produits, commandes, suivi des réparations et authentification personnalisée. Développée en local, pas encore déployée.",
+      "tags": [
+        "Python",
+        "Django",
+        "DRF",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/mcwallet",
+      "hidden": false,
+      "id": "mcwallet",
+      "title": "McWallet",
+      "year": "2026",
+      "category": "Portefeuille électronique",
+      "status": "en-developpement",
+      "description": "Portefeuille multi-devises : un compte par devise, dépôts et retraits validés par un administrateur, conversions atomiques. Back-end Django REST + front-end React, exécuté en local via Docker.",
+      "tags": [
+        "Django REST",
+        "React",
+        "Vite",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "https://balindis-awards.balindi.workers.dev",
+      "repo": "https://github.com/Evijo30-max/balindi-awards",
+      "hidden": false,
+      "id": "balindi-awards",
+      "title": "Balindi Awards",
+      "year": "2026",
+      "category": "Plateforme de vote",
+      "status": "en-ligne",
+      "description": "Plateforme de vote en ligne pour l'élection miss/mister de la rencontre familiale Balindi : front statique, API Node/Express et Socket.IO pour les résultats en direct, plus une variante Cloudflare Workers.",
+      "tags": [
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "Cloudflare Workers"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/voyage",
+      "hidden": false,
+      "id": "voyage",
+      "title": "Voyage",
+      "year": "2026",
+      "category": "Transport interurbain",
+      "status": "maquette",
+      "description": "Maquette front-end d'une plateforme de voyage en bus : réservation, suivi de colis, espace agence et tableau de bord. Interface uniquement — aucun back-end ni base de données.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Recharts"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "",
+      "hidden": false,
+      "id": "laundryservice",
+      "title": "Laundry Service",
+      "year": "2026",
+      "category": "Blanchisserie",
+      "status": "prive",
+      "description": "Application de gestion d'une blanchisserie. Le dépôt est privé : cette fiche sert d'étude de cas, le code n'est pas public.",
+      "tags": []
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/CamTrustBank",
+      "hidden": false,
+      "id": "camtrustbank",
+      "title": "CamTrustBank",
+      "year": "2025",
+      "category": "TP réseau & sécurité",
+      "status": "academique",
+      "description": "Travaux pratiques en binôme sur « ce qui circule en clair » : configurations Cisco de trois routeurs, captures Wireshark (ARP, DHCP, DNS, TCP, HTTP/HTTPS, FTP, Telnet/SSH, SNMP) et rapport d'analyse.",
+      "tags": [
+        "Cisco IOS",
+        "Wireshark",
+        "EVE-NG",
+        "Python"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/terraform-aws",
+      "hidden": false,
+      "id": "terraform-aws",
+      "title": "Terraform AWS",
+      "year": "2026",
+      "category": "TP infrastructure as code",
+      "status": "academique",
+      "description": "Travaux pratiques en groupe : VPC AWS avec sous-réseaux publics et privés, instances EC2 et load balancer, entièrement décrits en Terraform.",
+      "tags": [
+        "Terraform",
+        "HCL",
+        "AWS"
+      ]
+    }
+  ],
+  "plannedProjects": [
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/netpulse",
+      "hidden": false,
+      "id": "netpulse",
+      "title": "NetPulse",
+      "year": "à venir",
+      "category": "Supervision réseau",
+      "status": "en-conception",
+      "description": "Objectif : cartographier une topologie réseau et suivre l'état des liens en temps réel depuis une interface web.",
+      "tags": [
+        "Python",
+        "SNMP",
+        "React"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/tunnelforge",
+      "hidden": false,
+      "id": "tunnelforge",
+      "title": "TunnelForge",
+      "year": "à venir",
+      "category": "Sécurité",
+      "status": "en-conception",
+      "description": "Objectif : générer et gérer des tunnels WireGuard, avec rotation des clés et contrôle en ligne de commande.",
+      "tags": [
+        "WireGuard",
+        "Go",
+        "Linux"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/meshsense",
+      "hidden": false,
+      "id": "meshsense",
+      "title": "MeshSense",
+      "year": "à venir",
+      "category": "IoT / Edge",
+      "status": "en-conception",
+      "description": "Objectif : remonter la télémétrie de capteurs répartis sur un réseau maillé vers un tableau de bord.",
+      "tags": [
+        "Raspberry Pi",
+        "MQTT",
+        "Python"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/gridboard",
+      "hidden": false,
+      "id": "gridboard",
+      "title": "GridBoard",
+      "year": "à venir",
+      "category": "Web App",
+      "status": "en-conception",
+      "description": "Objectif : tableau de bord analytique modulaire, avec widgets temps réel et thème terminal.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/netcli",
+      "hidden": false,
+      "id": "netcli",
+      "title": "netcli",
+      "year": "à venir",
+      "category": "Outil dev",
+      "status": "en-conception",
+      "description": "Objectif : CLI d'automatisation réseau — audit de configuration, sauvegarde et déploiement sur plusieurs équipements.",
+      "tags": [
+        "Python",
+        "Netmiko",
+        "Click"
+      ]
+    },
+    {
+      "image": "",
+      "apk": "",
+      "demo": "",
+      "repo": "https://github.com/Evijo30-max/homelab",
+      "hidden": false,
+      "id": "homelab",
+      "title": "HomeLab",
+      "year": "à venir",
+      "category": "Infrastructure",
+      "status": "en-conception",
+      "description": "Objectif : documenter un lab personnel — virtualisation, DNS auto-hébergé, supervision et déploiement automatisé.",
+      "tags": [
+        "Proxmox",
+        "Docker",
+        "Ansible"
+      ]
+    }
+  ],
+  "collab": [
+    {
+      "id": "carburflow",
+      "title": "Carburflow",
+      "year": "2026",
+      "category": "Supervision du carburant",
+      "context": "Stage CAMTEL",
+      "owner": "nkoumougrinnel",
+      "repo": "https://github.com/nkoumougrinnel/Carburflow",
+      "description": "Outil de suivi de la consommation de carburant par site, avec consolidation des relevés et visualisation de l'évolution.",
+      "tags": [
+        "Python",
+        "Docker",
+        "React",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "gbl",
+      "title": "GBLrecover",
+      "year": "2026",
+      "category": "Recouvrement des créances",
+      "context": "Stage CAMTEL",
+      "owner": "DanielBeni-tech",
+      "repo": "https://github.com/DanielBeni-tech/gblrecover",
+      "description": "Outil de gestion des créances : suivi des portefeuilles, relances et tableau de bord d'audit.",
+      "tags": [
+        "FastAPI",
+        "PostgreSQL",
+        "Docker"
+      ]
+    },
+    {
+      "id": "clubinfo",
+      "title": "ClubInfo",
+      "year": "2026",
+      "category": "Site vitrine",
+      "context": "Club Informatique SUP'PTIC",
+      "owner": "DanielBeni-tech",
+      "repo": "https://github.com/DanielBeni-tech/clubinfo",
+      "description": "Site vitrine du club informatique de SUP'PTIC, réalisé en équipe.",
+      "tags": [
+        "TypeScript",
+        "Supabase",
+        "Vercel"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2026",
+      "title": "Stage — Ingénierie réseau",
+      "place": "Cameroon Telecommunications (CAMTEL)",
+      "text": "Conception et développement d'une plateforme web d'optimisation des ressources énergétiques et d'un outil de recouvrement des créances."
+    },
+    {
+      "year": "2025",
+      "title": "Stage — Mécanique",
+      "place": "Mbaho Automobile SARL",
+      "text": "Mécanique de base en atelier."
+    },
+    {
+      "year": "2023",
+      "title": "Projet associatif — Admin réseau",
+      "place": "Association étudiante",
+      "text": "Gestion du réseau et des serveurs, mise en place du monitoring."
+    },
+    {
+      "year": "2022",
+      "title": "Premiers pas — Développement",
+      "place": "Autodidacte",
+      "text": "Découverte de Python et du web, premiers scripts d'automatisation."
+    }
+  ],
+  "education": [
+    {
+      "school": "École nationale supérieure des postes, des télécommunications et des technologies de l'information et de la communication — SUP'PTIC",
+      "degree": "Cycle ingénieur des travaux des télécommunications — « Informatique des Réseaux »",
+      "period": "2024 — en cours",
+      "detail": "Réseaux, systèmes, protocoles, traitement du signal et développement logiciel."
+    },
+    {
+      "school": "Lycée classique d'Abong-Mbang",
+      "degree": "Baccalauréat C — Mathématiques, sciences physiques",
+      "period": "2024",
+      "detail": "Série scientifique."
+    },
+    {
+      "school": "Lycée classique d'Abong-Mbang",
+      "degree": "Probatoire C — Mathématiques, sciences physiques",
+      "period": "2023",
+      "detail": "Série scientifique."
+    },
+    {
+      "school": "Lycée classique d'Abong-Mbang",
+      "degree": "BEPC — Chinois, latin",
+      "period": "2021",
+      "detail": "Brevet d'études du premier cycle, avec chinois et latin en langues vivantes."
+    },
+    {
+      "school": "Complexe Scolaire International Privé Laïc Bilingue « Les Coccinelles »",
+      "degree": "CEP — Certificat d'études primaires",
+      "period": "2017",
+      "detail": "Fin du cycle primaire."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "CCNA — Datacom",
+      "org": "Cisco",
+      "status": "À confirmer",
+      "link": ""
+    },
+    {
+      "name": "CCNA — WLAN",
+      "org": "Cisco",
+      "status": "À confirmer",
+      "link": ""
+    },
+    {
+      "name": "Linux Essentials",
+      "org": "LPI",
+      "status": "À confirmer",
+      "link": ""
+    },
+    {
+      "name": "Network+",
+      "org": "CompTIA",
+      "status": "À confirmer",
+      "link": ""
+    },
+    {
+      "name": "Python (PCAP)",
+      "org": "OpenEDG",
+      "status": "À confirmer",
+      "link": ""
+    },
+    {
+      "name": "AWS Cloud",
+      "org": "Amazon",
+      "status": "À confirmer",
+      "link": ""
+    },
+    {
+      "name": "Security+",
+      "org": "CompTIA",
+      "status": "À confirmer",
+      "link": ""
+    }
+  ],
+  "services": [
+    {
+      "title": "Architecture réseau",
+      "text": "Conception, segmentation et sécurisation d'infrastructures réseau.",
+      "points": [
+        "Topologie & routage",
+        "VLAN / VPN",
+        "Supervision",
+        "Documentation"
+      ]
+    },
+    {
+      "title": "Développement web",
+      "text": "Applications web et API, du front-end au back-end.",
+      "points": [
+        "Next.js / React",
+        "Django / API REST",
+        "Interfaces temps réel",
+        "Performance"
+      ]
+    },
+    {
+      "title": "Systèmes & automatisation",
+      "text": "Administration Linux et automatisation des tâches et des déploiements.",
+      "points": [
+        "Linux / Docker",
+        "Scripts Python & Bash",
+        "Git / CI",
+        "Monitoring"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Rigoureux et curieux, il comprend et assimile vite le problème et propose un correctif viable. Rare et précieux.",
+      "author": "NGAHIBI ABBE Alain Didier",
+      "role": "Tuteur de stage & ingénieur de conception des télécommunications"
+    },
+    {
+      "quote": "Une capacité d'automatisation impressionnante. Il transforme les corvées en scripts élégants.",
+      "author": "NJIMONGBA Abdoul Rahim",
+      "role": "Chef de projet — Club Informatique SUP'PTIC"
+    },
+    {
+      "quote": "Autonome, méthodique et toujours prêt à creuser un protocole jusqu’au bout.",
+      "author": "M. SASSA Therence",
+      "role": "Enseignant SUP'PTIC"
+    },
+    {
+      "quote": "Persévérant et rigoureux : il va au bout des choses et ne lâche rien lorsqu’il croit tenir une piste.",
+      "author": "Mlle NJANTOU MBAHO Marie Juliette",
+      "role": "Conseillère & actionnaire « QG Bar »"
+    },
+    {
+      "quote": "Attentif, toujours prêt à apprendre.",
+      "author": "M. MBAHO Lezin Gilbert",
+      "role": "PDG Mbaho Automobile"
+    }
+  ],
+  "skills": [
+    {
+      "id": "routing",
+      "label": "Routage & commutation",
+      "group": "network",
+      "related": [
+        "cisco",
+        "vlan",
+        "linux"
+      ]
+    },
+    {
+      "id": "cisco",
+      "label": "Cisco IOS",
+      "group": "network",
+      "related": [
+        "routing",
+        "vlan"
+      ]
+    },
+    {
+      "id": "vlan",
+      "label": "VLAN / VPN",
+      "group": "network",
+      "related": [
+        "routing",
+        "cisco",
+        "security"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Sécurité réseau",
+      "group": "network",
+      "related": [
+        "vlan",
+        "linux",
+        "python"
+      ]
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "group": "code",
+      "related": [
+        "django",
+        "api",
+        "security"
+      ]
+    },
+    {
+      "id": "django",
+      "label": "Django / DRF",
+      "group": "code",
+      "related": [
+        "python",
+        "api",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "js",
+      "label": "JavaScript / TS",
+      "group": "code",
+      "related": [
+        "react",
+        "api",
+        "node"
+      ]
+    },
+    {
+      "id": "react",
+      "label": "React / Next.js",
+      "group": "code",
+      "related": [
+        "js",
+        "node"
+      ]
+    },
+    {
+      "id": "node",
+      "label": "Node.js",
+      "group": "code",
+      "related": [
+        "js",
+        "react",
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "label": "API REST",
+      "group": "code",
+      "related": [
+        "python",
+        "django",
+        "js",
+        "node"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "label": "PostgreSQL",
+      "group": "systems",
+      "related": [
+        "django",
+        "docker",
+        "linux"
+      ]
+    },
+    {
+      "id": "linux",
+      "label": "Linux",
+      "group": "systems",
+      "related": [
+        "bash",
+        "docker",
+        "security",
+        "routing"
+      ]
+    },
+    {
+      "id": "bash",
+      "label": "Bash / Shell",
+      "group": "systems",
+      "related": [
+        "linux",
+        "automation"
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Docker",
+      "group": "systems",
+      "related": [
+        "linux",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "automation",
+      "label": "Automatisation",
+      "group": "systems",
+      "related": [
+        "python",
+        "bash"
+      ]
+    }
+  ],
+  "techStack": [
+    {
+      "cmd": "show ip route",
+      "out": "Cisco IOS · VLAN · routage · Wireshark"
+    },
+    {
+      "cmd": "python3 --version",
+      "out": "Python 3 · Django · Django REST Framework"
+    },
+    {
+      "cmd": "node --version",
+      "out": "Node.js · Next.js · TypeScript · React"
+    },
+    {
+      "cmd": "ip -br addr",
+      "out": "Debian · Ubuntu Server · WSL2"
+    },
+    {
+      "cmd": "docker ps",
+      "out": "Docker · Docker Compose"
+    },
+    {
+      "cmd": "git log --oneline",
+      "out": "Git · GitHub"
+    },
+    {
+      "cmd": "ls stack/web",
+      "out": "HTML · CSS · JavaScript"
+    }
+  ],
+  "marquee": [
+    "RÉSEAUX",
+    "TÉLÉCOM",
+    "PROTOCOLES",
+    "LINUX",
+    "PYTHON",
+    "DJANGO",
+    "REACT",
+    "POSTGRESQL",
+    "AUTOMATISATION",
+    "DOCKER",
+    "SÉCURITÉ",
+    "WEB"
+  ]
+}

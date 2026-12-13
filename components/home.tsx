@@ -21,12 +21,14 @@ import { Testimonials } from '@/components/testimonials'
 import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
 import type { PortfolioData } from '@/lib/github'
+import type { PortfolioContent } from '@/lib/content-types'
+import { ContentProvider } from '@/components/content-context'
 
-export function Home({ data }: { data: PortfolioData }) {
+export function Home({ content, data }: { content: PortfolioContent; data: PortfolioData }) {
   const [ready, setReady] = useState(false)
 
   return (
-    <>
+    <ContentProvider content={content}>
       <Preloader onDone={() => setReady(true)} />
       <CustomCursor />
       <SmoothScroll />
@@ -48,6 +50,6 @@ export function Home({ data }: { data: PortfolioData }) {
         <Contact />
       </main>
       <Footer />
-    </>
+    </ContentProvider>
   )
 }

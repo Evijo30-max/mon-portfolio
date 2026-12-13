@@ -2,10 +2,11 @@
 
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { TIMELINE } from '@/lib/data'
+import { useContent } from './content-context'
 import { SectionHeading } from './section-heading'
 
 export function Timeline() {
+  const { timeline: TIMELINE, headings } = useContent()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -15,7 +16,7 @@ export function Timeline() {
 
   return (
     <section id="timeline" className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40">
-      <SectionHeading index="05" label="Le chemin parcouru" title="Parcours" />
+      <SectionHeading index="05" label={headings.timeline.label} title={headings.timeline.title} />
 
       <div ref={ref} className="relative pl-8 md:pl-0">
         {/* center line */}

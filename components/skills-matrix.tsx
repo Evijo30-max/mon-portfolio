@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { SKILLS } from '@/lib/data'
+import { useContent } from './content-context'
 import { SectionHeading } from './section-heading'
 
 const GROUP_LABEL: Record<string, string> = {
@@ -18,6 +18,7 @@ const GROUP_COLOR: Record<string, string> = {
 }
 
 export function SkillsMatrix() {
+  const { skills: SKILLS, headings } = useContent()
   const [hovered, setHovered] = useState<string | null>(null)
 
   const active = hovered ? SKILLS.find((s) => s.id === hovered) : null
@@ -28,7 +29,7 @@ export function SkillsMatrix() {
 
   return (
     <section id="skills" className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40">
-      <SectionHeading index="02" label="Ce que je maîtrise" title="Compétences" />
+      <SectionHeading index="02" label={headings.skills.label} title={headings.skills.title} />
 
       <div className="mb-10 flex flex-wrap gap-6">
         {Object.entries(GROUP_LABEL).map(([key, label]) => (

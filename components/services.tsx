@@ -1,25 +1,26 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { SERVICES } from '@/lib/data'
+import { useContent } from './content-context'
 import { SectionHeading } from './section-heading'
 
 export function Services() {
+  const { services: SERVICES, headings } = useContent()
   return (
     <section className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40">
-      <SectionHeading index="08" label="Comment je peux aider" title="Services" />
+      <SectionHeading index="08" label={headings.services.label} title={headings.services.title} />
 
       <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
         {SERVICES.map((service, i) => (
           <motion.div
-            key={service.id}
+            key={service.title}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1, duration: 0.6 }}
             className="group relative flex flex-col bg-charcoal p-8 transition-colors duration-500 hover:bg-charcoal-2 md:p-10"
           >
-            <span className="font-mono text-xs text-amber">{service.id}</span>
+            <span className="font-mono text-xs text-amber">{String(i + 1).padStart(2, '0')}</span>
             <h3 className="mt-6 font-display text-3xl uppercase tracking-tight text-offwhite transition-colors duration-300 group-hover:text-phosphor md:text-4xl">
               {service.title}
             </h3>

@@ -1,11 +1,12 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { SOCIALS } from '@/lib/data'
+import { useContent } from './content-context'
 import { Magnetic } from './magnetic'
 import { ScrambleText } from './scramble-text'
 
 export function Contact() {
+  const { socials: SOCIALS, profile } = useContent()
   return (
     <section
       id="contact"
@@ -33,14 +34,26 @@ export function Contact() {
         <div className="mt-14 flex flex-col items-center gap-8">
           <Magnetic strength={0.5}>
             <a
-              href="mailto:evijoevijo371@gmail.com"
+              href={`mailto:${profile.email}`}
               data-cursor="envoyer"
               className="group relative flex items-center gap-3 rounded-full bg-phosphor px-10 py-5 font-mono text-sm uppercase tracking-widest text-charcoal transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(0,230,140,0.5)]"
             >
-              evijoevijo371@gmail.com
+              {profile.email}
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
           </Magnetic>
+
+          {profile.cv && (
+            <a
+              href={profile.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="ouvrir"
+              className="rounded-full border border-phosphor/40 px-6 py-3 font-mono text-xs uppercase tracking-widest text-phosphor transition-colors duration-300 hover:bg-phosphor hover:text-charcoal"
+            >
+              Mon CV ↗
+            </a>
+          )}
 
           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4">
             {SOCIALS.filter((social) => social.href).map((social, i) => (

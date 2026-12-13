@@ -1,9 +1,10 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { TESTIMONIALS } from '@/lib/data'
+import { useContent } from './content-context'
 
 export function Testimonials() {
+  const { testimonials: TESTIMONIALS } = useContent()
   return (
     <section className="relative border-y border-border bg-charcoal-2">
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-32">

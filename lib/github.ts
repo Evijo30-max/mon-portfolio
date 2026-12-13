@@ -2,8 +2,8 @@
  * Synchronisation automatique du portfolio avec GitHub.
  *
  * Le site lit la liste des dépôts publics de GITHUB_USER via l'API GitHub
- * (côté serveur uniquement) et la fusionne avec les fiches rédigées à la main
- * dans lib/data.ts :
+ * (côté serveur uniquement) et la fusionne avec les fiches gérées dans /admin
+ * (content/portfolio.json) :
  *
  *  - un dépôt qui a une fiche dans PROJECTS / PROJECTS_PLANNED garde son texte
  *    en français, mais récupère les infos vivantes (étoiles, date de mise à jour,
@@ -20,16 +20,11 @@
  *
  * Fréquence : la page est régénérée au plus toutes les REVALIDATE_SECONDS,
  * ou immédiatement via le webhook app/api/github-webhook/route.ts.
- * Si l'API GitHub est indisponible, les données de lib/data.ts sont affichées.
+ * Si l'API GitHub est indisponible, seules les fiches de /admin sont affichées.
  */
 
-import {
-  GITHUB_STATS,
-  PROJECTS,
-  PROJECTS_PLANNED,
-  type Project,
-  type ProjectStatus,
-} from './data'
+import { GITHUB_STATS } from './data'
+import type { PortfolioContent, Project, ProjectStatus } from './content-types'
 
 export const GITHUB_USER = 'Evijo30-max'
 
@@ -94,7 +89,7 @@ async function githubFetch<T>(path: string): Promise<T> {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   }
 
-  const res = await fetch(`https://api.github.com${path}`, {
+  const res = await fetch(`${process.env.GITHUB_API_URL || 'https://api.github.com'}${path}`, {
     headers,
     next: { revalidate: REVALIDATE_SECONDS, tags: ['github'] },
   })
@@ -155,7 +150,7 @@ function merge(curated: Project, repo: GithubRepo): LiveProject {
     // Un topic de statut posé sur GitHub prend le dessus sur la fiche.
     status: topicStatus ?? curated.status,
     repo: repo.html_url,
-    demo: curated.demo ?? cleanHomepage(repo.homepage),
+    demo: curated.demo || cleanHomepage(repo.homepage),
     stars: repo.stargazers_count,
     updatedAt: repo.pushed_at,
   }
@@ -164,56 +159,74 @@ function merge(curated: Project, repo: GithubRepo): LiveProject {
 const byRecentActivity = (a: LiveProject, b: LiveProject) =>
   (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')
 
-function staticData(): PortfolioData {
+const visible = (p: Project) => !p.hidden
+
+function staticData(content: PortfolioContent): PortfolioData {
   return {
-    projects: PROJECTS,
-    planned: PROJECTS_PLANNED,
+    projects: content.projects.filter(visible),
+    planned: content.plannedProjects.filter(visible),
     stats: GITHUB_STATS,
     syncedAt: null,
   }
 }
 
-export async function getPortfolioData(): Promise<PortfolioData> {
+export async function getPortfolioData(content: PortfolioContent): Promise<PortfolioData> {
+  const PROJECTS = content.projects
+  const PROJECTS_PLANNED = content.plannedProjects
   try {
     const [repos, user] = await Promise.all([
       githubFetch<GithubRepo[]>(`/users/${GITHUB_USER}/repos?per_page=100&type=owner&sort=pushed`),
       githubFetch<GithubUser>(`/users/${GITHUB_USER}`),
     ])
 
+    const isMine = (url?: string) =>
+      !!url && url.toLowerCase().includes(`github.com/${GITHUB_USER.toLowerCase()}/`)
     const curatedMain = new Map<string, Project>()
     const curatedPlanned = new Map<string, Project>()
     for (const p of PROJECTS) {
-      const key = repoKey(p.repo)
+      const key = isMine(p.repo) ? repoKey(p.repo) : null
       if (key) curatedMain.set(key, p)
     }
     for (const p of PROJECTS_PLANNED) {
-      const key = repoKey(p.repo)
+      const key = isMine(p.repo) ? repoKey(p.repo) : null
       if (key) curatedPlanned.set(key, p)
     }
 
-    const projects: LiveProject[] = []
-    const planned: LiveProject[] = []
-
+    // Dépôts publics « utilisables » indexés par nom.
+    const live = new Map<string, GithubRepo>()
     for (const repo of repos) {
       const key = repo.name.toLowerCase()
       const topics = repo.topics ?? []
       if (repo.private || repo.fork || repo.archived) continue
       if (EXCLUDED_REPOS.has(key) || topics.includes('portfolio-hide')) continue
-
-      const main = curatedMain.get(key)
-      const plan = curatedPlanned.get(key)
-      const item = main ? merge(main, repo) : plan ? merge(plan, repo) : fromRepo(repo)
-
-      // « En conception » : fiche prévue, ou topic en-conception sur GitHub.
-      const isPlanned = item.status === 'en-conception'
-      ;(isPlanned ? planned : projects).push(item)
+      live.set(key, repo)
     }
 
-    projects.sort(byRecentActivity)
-    planned.sort(byRecentActivity)
+    const projects: LiveProject[] = []
+    const planned: LiveProject[] = []
+    const place = (item: LiveProject) =>
+      (item.status === 'en-conception' ? planned : projects).push(item)
 
-    // Fiches sans dépôt public (ex. dépôt privé) : conservées, en fin de liste.
-    projects.push(...PROJECTS.filter((p) => !repoKey(p.repo)))
+    // 1. Les fiches de /admin, dans l'ordre choisi dans /admin.
+    for (const p of [...PROJECTS, ...PROJECTS_PLANNED]) {
+      if (!visible(p)) continue
+      if (!isMine(p.repo)) {
+        place(p) // pas de dépôt, dépôt privé ou dépôt d'un autre compte
+        continue
+      }
+      const repo = live.get(repoKey(p.repo)!)
+      if (repo) place(merge(p, repo)) // sinon : dépôt supprimé / privé / masqué → retiré
+    }
+
+    // 2. Les nouveaux dépôts sans fiche, du plus récent au plus ancien.
+    const added = [...live.values()]
+      .filter((r) => {
+        const key = r.name.toLowerCase()
+        return !curatedMain.has(key) && !curatedPlanned.has(key)
+      })
+      .map(fromRepo)
+      .sort(byRecentActivity)
+    added.forEach(place)
 
     const ownRepos = repos.filter((r) => !r.fork && !r.private)
     const stars = ownRepos.reduce((sum, r) => sum + r.stargazers_count, 0)
@@ -229,6 +242,30 @@ export async function getPortfolioData(): Promise<PortfolioData> {
     }
   } catch (error) {
     console.error('[github] synchro impossible, données statiques utilisées :', error)
-    return staticData()
+    return staticData(content)
+  }
+}
+
+/** Dépôts publics qui n'ont pas encore de fiche dans /admin (pour en créer une en un clic). */
+export async function getRepoSuggestions(content: PortfolioContent): Promise<Project[]> {
+  try {
+    const repos = await githubFetch<GithubRepo[]>(
+      `/users/${GITHUB_USER}/repos?per_page=100&type=owner&sort=pushed`,
+    )
+    const known = new Set(
+      [...content.projects, ...content.plannedProjects]
+        .map((p) => repoKey(p.repo))
+        .filter(Boolean) as string[],
+    )
+    return repos
+      .filter((r) => !r.private && !r.fork && !r.archived)
+      .filter((r) => !EXCLUDED_REPOS.has(r.name.toLowerCase()) && !known.has(r.name.toLowerCase()))
+      .map((r) => {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { stars, updatedAt, ...project } = fromRepo(r)
+        return { ...project, demo: project.demo ?? '' }
+      })
+  } catch {
+    return []
   }
 }

@@ -1,13 +1,14 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { COLLAB } from '@/lib/data'
+import { useContent } from './content-context'
 import { SectionHeading } from './section-heading'
 
 export function Collab() {
+  const { collab: COLLAB, headings } = useContent()
   return (
     <section id="collab" className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40">
-      <SectionHeading index="04" label="Où mon expertise a été sollicitée" title="Collaborations" />
+      <SectionHeading index="04" label={headings.collab.label} title={headings.collab.title} />
 
       <div className="border-t border-border">
         {COLLAB.map((collab, i) => (

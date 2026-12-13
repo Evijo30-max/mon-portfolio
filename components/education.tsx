@@ -1,13 +1,14 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { EDUCATION } from '@/lib/data'
+import { useContent } from './content-context'
 import { SectionHeading } from './section-heading'
 
 export function Education() {
+  const { education: EDUCATION, headings } = useContent()
   return (
     <section id="education" className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40">
-      <SectionHeading index="06" label="Diplômes et cursus" title="Éducation" />
+      <SectionHeading index="06" label={headings.education.label} title={headings.education.title} />
 
       <div className="space-y-8 border-t border-border pt-10">
         {EDUCATION.map((edu, i) => (

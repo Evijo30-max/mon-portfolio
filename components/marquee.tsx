@@ -1,6 +1,9 @@
-import { MARQUEE_WORDS } from '@/lib/data'
+'use client'
+
+import { useContent } from './content-context'
 
 export function Marquee() {
+  const { marquee: MARQUEE_WORDS } = useContent()
   const row = [...MARQUEE_WORDS, ...MARQUEE_WORDS]
   return (
     <section className="relative border-y border-border bg-charcoal-2 py-6 md:py-8">

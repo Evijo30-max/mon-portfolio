@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { NAV_LINKS } from '@/lib/data'
+import { useContent } from './content-context'
 
 export function Nav() {
+  const { profile } = useContent()
   const [open, setOpen] = useState(false)
 
   return (
@@ -16,7 +18,7 @@ export function Nav() {
             data-cursor="top"
             className="font-display text-xl uppercase tracking-tight text-white"
           >
-            Evijo 30<span className="text-phosphor">.</span>
+            {profile.shortName}<span className="text-phosphor">.</span>
           </a>
           <button
             onClick={() => setOpen((v) => !v)}

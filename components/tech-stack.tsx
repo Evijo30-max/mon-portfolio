@@ -1,9 +1,10 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { TECH_STACK } from '@/lib/data'
+import { useContent } from './content-context'
 
 export function TechStack() {
+  const { techStack: TECH_STACK } = useContent()
   return (
     <section className="relative mx-auto max-w-[1600px] px-6 pb-24 md:px-12 md:pb-40">
       <div className="overflow-hidden rounded-lg border border-border bg-charcoal-2">

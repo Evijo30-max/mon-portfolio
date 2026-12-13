@@ -105,3 +105,20 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Espace /admin : curseur normal du système (le curseur personnalisé est réservé au portfolio) */
+.admin-ui,
+.admin-ui * {
+  cursor: auto !important;
+}
+.admin-ui button,
+.admin-ui a,
+.admin-ui label,
+.admin-ui select,
+.admin-ui input[type='checkbox'] {
+  cursor: pointer !important;
+}
+.admin-ui input:not([type='checkbox']),
+.admin-ui textarea {
+  cursor: text !important;
+}
