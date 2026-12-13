@@ -32,7 +32,7 @@ export function Collab() {
                   {collab.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-phosphor"
+                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[12px] uppercase tracking-wide text-phosphor"
                     >
                       {tag}
                     </span>
@@ -46,7 +46,7 @@ export function Collab() {
                 {collab.category}
               </span>
               <span className="font-mono text-xs text-amber">{collab.year}</span>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+              <span className="font-mono text-[12px] uppercase tracking-widest text-muted">
                 {collab.context}
               </span>
               <a
@@ -54,7 +54,7 @@ export function Collab() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="dépôt"
-                className="font-mono text-[10px] uppercase tracking-widest text-muted underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
+                className="font-mono text-[12px] uppercase tracking-widest text-muted underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
               >
                 Dépôt de {collab.owner} ↗
               </a>
@@ -63,7 +63,7 @@ export function Collab() {
         ))}
       </div>
 
-      <p className="mt-8 max-w-2xl font-mono text-[10px] uppercase tracking-widest text-muted">
+      <p className="mt-8 max-w-2xl font-mono text-[12px] uppercase tracking-widest text-muted">
         Projets en équipe : j'y suis contributeur, le dépôt appartient à un autre membre.
       </p>
     </section>

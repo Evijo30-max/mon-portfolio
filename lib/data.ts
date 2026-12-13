@@ -427,9 +427,58 @@ export const CERTS = [
   { name: 'Security+', org: 'CompTIA', status: 'À confirmer' },
 ]
 
-export const SOCIALS = [
+/**
+ * Réseaux sociaux affichés dans la section Contact.
+ * Un réseau n'apparaît sur le site que si son `href` est rempli :
+ * colle simplement le lien de ton profil entre les guillemets.
+ */
+export type Social = { label: string; href: string }
+
+export const SOCIALS: Social[] = [
+  // Déjà connectés
   { label: 'GitHub', href: 'https://github.com/Evijo30-max' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/eric-evina-mbaho-a00256401' },
   { label: 'X', href: 'https://x.com/Evijo30' },
   { label: 'Email', href: 'mailto:evijoevijo371@gmail.com' },
+
+  // Messagerie — WhatsApp : https://wa.me/2376XXXXXXXX (numéro sans + ni espaces)
+  { label: 'WhatsApp', href: '' },
+  { label: 'Telegram', href: '' },
+  { label: 'Discord', href: '' },
+
+  // Réseaux sociaux
+  { label: 'Facebook', href: '' },
+  { label: 'Instagram', href: '' },
+  { label: 'TikTok', href: '' },
+  { label: 'Snapchat', href: '' },
+  { label: 'Threads', href: '' },
+  { label: 'Bluesky', href: '' },
+  { label: 'Mastodon', href: '' },
+  { label: 'Reddit', href: '' },
+  { label: 'Pinterest', href: '' },
+
+  // Vidéo & streaming
+  { label: 'YouTube', href: '' },
+  { label: 'Twitch', href: '' },
+
+  // Dev & écriture technique
+  { label: 'GitLab', href: '' },
+  { label: 'Stack Overflow', href: '' },
+  { label: 'Dev.to', href: '' },
+  { label: 'Medium', href: '' },
+  { label: 'Hashnode', href: '' },
+  { label: 'CodePen', href: '' },
+  { label: 'Hugging Face', href: '' },
+  { label: 'Kaggle', href: '' },
+  { label: 'LeetCode', href: '' },
+
+  // Réseaux & cybersécurité
+  { label: 'TryHackMe', href: '' },
+  { label: 'Hack The Box', href: '' },
+  { label: 'Root-Me', href: '' },
+
+  // Certifications & design
+  { label: 'Credly', href: '' },
+  { label: 'Behance', href: '' },
+  { label: 'Dribbble', href: '' },
 ]

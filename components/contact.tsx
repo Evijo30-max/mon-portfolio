@@ -43,15 +43,18 @@ export function Contact() {
           </Magnetic>
 
           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4">
-            {SOCIALS.map((social, i) => (
+            {SOCIALS.filter((social) => social.href).map((social, i) => (
               <motion.a
                 key={social.label}
                 href={social.href}
+                {...(social.href.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
                 data-cursor="ouvrir"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: Math.min(i * 0.05, 0.6) }}
                 className="rounded-full border border-border px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-muted transition-colors duration-300 hover:border-phosphor hover:text-phosphor"
               >
                 {social.label}

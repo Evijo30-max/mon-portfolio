@@ -9,13 +9,23 @@
 
   --color-background: #0a0a0b;
   --color-foreground: #f2f2ed;
-  --color-muted: #6b6b66;
+  --color-muted: #9a9a93;
   --color-border: rgba(242, 242, 237, 0.08);
 
   --font-display: var(--font-anton), 'Arial Narrow', sans-serif;
   --font-condensed: var(--font-oswald), sans-serif;
   --font-mono: var(--font-jetbrains), monospace;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Tailles de texte agrandies (lisibilité) — Tailwind par défaut : 12 / 14 / 16 / 18 px */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
 }
 
 :root {

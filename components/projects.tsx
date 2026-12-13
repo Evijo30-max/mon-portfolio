@@ -17,7 +17,7 @@ const STATUS_LABEL: Record<Project['status'], string> = {
 function Status({ status }: { status: Project['status'] }) {
   const live = status === 'en-ligne'
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
+    <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-widest">
       <span
         className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-phosphor' : 'bg-amber'}`}
         aria-hidden="true"
@@ -69,7 +69,7 @@ export function Projects({
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-phosphor"
+                        className="rounded-full border border-border px-2.5 py-1 font-mono text-[12px] uppercase tracking-wide text-phosphor"
                       >
                         {tag}
                       </span>
@@ -84,18 +84,18 @@ export function Projects({
                 </span>
                 <span className="font-mono text-xs text-amber">{project.year}</span>
                 {typeof project.stars === 'number' && project.stars > 0 && (
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <span className="font-mono text-[12px] uppercase tracking-widest text-muted">
                     ★ {project.stars}
                   </span>
                 )}
                 <Status status={project.status} />
                 {project.repo && (
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted transition-colors group-hover:text-phosphor">
+                  <span className="font-mono text-[12px] uppercase tracking-widest text-muted transition-colors group-hover:text-phosphor">
                     Voir le dépôt ↗
                   </span>
                 )}
                 {project.demo && (
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <span className="font-mono text-[12px] uppercase tracking-widest text-muted">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -121,7 +121,7 @@ export function Projects({
           <h3 className="font-display text-2xl uppercase tracking-tight text-offwhite md:text-4xl">
             En conception
           </h3>
-          <p className="max-w-xl font-mono text-[10px] uppercase tracking-widest text-muted">
+          <p className="max-w-xl font-mono text-[12px] uppercase tracking-widest text-muted">
             Dépôts publics — cadrage et squelette, pas de démo
           </p>
         </div>
@@ -143,7 +143,7 @@ export function Projects({
                   </h4>
                   <Status status={project.status} />
                 </div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted">
+                <div className="mt-1 font-mono text-[12px] uppercase tracking-widest text-muted">
                   {project.category}
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-muted">{project.description}</p>
@@ -153,7 +153,7 @@ export function Projects({
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-muted"
+                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[12px] uppercase tracking-wide text-muted"
                     >
                       {tag}
                     </span>
@@ -164,7 +164,7 @@ export function Projects({
                     href={project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[10px] uppercase tracking-widest text-muted underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
+                    className="font-mono text-[12px] uppercase tracking-widest text-muted underline decoration-border underline-offset-4 transition-colors hover:text-phosphor"
                   >
                     Voir le dépôt ↗
                   </a>

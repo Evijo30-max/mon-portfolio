@@ -83,7 +83,7 @@ export function GithubStats({
                   <div className="font-display text-4xl text-offwhite md:text-6xl">
                     <Counter value={s.value} />
                   </div>
-                  <div className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <div className="mt-1 font-mono text-[12px] uppercase tracking-widest text-muted">
                     {s.label}
                   </div>
                 </div>

@@ -30,7 +30,7 @@ export function Certifications() {
             </div>
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-muted">{cert.org}</span>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-amber">
+              <span className="font-mono text-[12px] uppercase tracking-widest text-amber">
                 {cert.status}
               </span>
             </div>
@@ -38,7 +38,7 @@ export function Certifications() {
         ))}
       </div>
 
-      <p className="mt-8 max-w-2xl font-mono text-[10px] uppercase tracking-widest text-muted">
+      <p className="mt-8 max-w-2xl font-mono text-[12px] uppercase tracking-widest text-muted">
         Aucune certification obtenue à ce jour — statuts à confirmer
       </p>
     </section>
