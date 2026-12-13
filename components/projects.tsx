@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { PROJECTS, PROJECTS_PLANNED, type Project } from '@/lib/data'
+import type { Project } from '@/lib/data'
+import type { LiveProject } from '@/lib/github'
 import { SectionHeading } from './section-heading'
 
 const STATUS_LABEL: Record<Project['status'], string> = {
@@ -26,7 +27,13 @@ function Status({ status }: { status: Project['status'] }) {
   )
 }
 
-export function Projects() {
+export function Projects({
+  projects,
+  planned,
+}: {
+  projects: LiveProject[]
+  planned: LiveProject[]
+}) {
   return (
     <section id="projects" className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-40">
       <SectionHeading
@@ -36,7 +43,7 @@ export function Projects() {
       />
 
       <div className="border-t border-border">
-        {PROJECTS.map((project, i) => {
+        {projects.map((project, i) => {
           const Card = project.repo ? 'a' : 'div'
           return (
             <Card
@@ -48,7 +55,9 @@ export function Projects() {
               className="group flex flex-col gap-4 border-b border-border py-8 md:flex-row md:items-start md:justify-between md:gap-10"
             >
               <div className="flex items-baseline gap-4 md:gap-8">
-                <span className="font-mono text-xs text-phosphor md:text-sm">0{i + 1}</span>
+                <span className="font-mono text-xs text-phosphor md:text-sm">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <div>
                   <h3 className="font-display text-3xl uppercase tracking-tight text-offwhite transition-colors duration-300 group-hover:text-phosphor sm:text-4xl md:text-6xl">
                     {project.title}
@@ -74,6 +83,11 @@ export function Projects() {
                   {project.category}
                 </span>
                 <span className="font-mono text-xs text-amber">{project.year}</span>
+                {typeof project.stars === 'number' && project.stars > 0 && (
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                    ★ {project.stars}
+                  </span>
+                )}
                 <Status status={project.status} />
                 {project.repo && (
                   <span className="font-mono text-[10px] uppercase tracking-widest text-muted transition-colors group-hover:text-phosphor">
@@ -101,6 +115,7 @@ export function Projects() {
         })}
       </div>
 
+      {planned.length > 0 && (
       <div className="mt-24">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-4">
           <h3 className="font-display text-2xl uppercase tracking-tight text-offwhite md:text-4xl">
@@ -112,7 +127,7 @@ export function Projects() {
         </div>
 
         <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS_PLANNED.map((project, i) => (
+          {planned.map((project, i) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 24 }}
@@ -159,6 +174,7 @@ export function Projects() {
           ))}
         </div>
       </div>
+      )}
     </section>
   )
 }

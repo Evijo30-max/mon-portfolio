@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { GITHUB_PROFILE, GITHUB_STATS } from '@/lib/data'
+import { GITHUB_PROFILE } from '@/lib/data'
+import type { GithubStat } from '@/lib/github'
 
 function Counter({ value }: { value: number }) {
   const [display, setDisplay] = useState(0)
@@ -53,7 +54,21 @@ function Counter({ value }: { value: number }) {
   )
 }
 
-export function GithubStats() {
+export function GithubStats({
+  stats,
+  syncedAt,
+}: {
+  stats: GithubStat[]
+  syncedAt: string | null
+}) {
+  const syncLabel = syncedAt
+    ? new Date(syncedAt).toLocaleString('fr-FR', {
+        dateStyle: 'long',
+        timeStyle: 'short',
+        timeZone: 'Africa/Douala',
+      })
+    : null
+
   return (
     <section className="relative border-y border-border bg-charcoal-2">
       <div className="mx-auto max-w-[1600px] px-6 py-20 md:px-12 md:py-28">
@@ -63,7 +78,7 @@ export function GithubStats() {
               <span className="text-amber">//</span> activité github
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-8">
-              {GITHUB_STATS.map((s) => (
+              {stats.map((s) => (
                 <div key={s.label}>
                   <div className="font-display text-4xl text-offwhite md:text-6xl">
                     <Counter value={s.value} />
@@ -78,8 +93,10 @@ export function GithubStats() {
 
           <div className="flex flex-col justify-end gap-4 lg:col-span-7">
             <p className="max-w-lg text-sm leading-relaxed text-muted">
-              Compteurs relevés sur le profil public le 2 décembre 2026. L’activité complète,
-              dépôt par dépôt, se lit directement sur GitHub.
+              {syncLabel
+                ? `Compteurs synchronisés automatiquement avec GitHub — dernière mise à jour le ${syncLabel}.`
+                : 'Compteurs relevés sur le profil public le 2 décembre 2026.'}{' '}
+              L’activité complète, dépôt par dépôt, se lit directement sur GitHub.
             </p>
             <a
               href={GITHUB_PROFILE}
