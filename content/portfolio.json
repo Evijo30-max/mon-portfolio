@@ -209,7 +209,7 @@
   ],
   "projects": [
     {
-      "image": "",
+      "image": "/media/projet-dailymobile.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/dailymobile",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-mcwallet.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/mcwallet",
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-balindi-awards.webp",
       "apk": "",
       "demo": "https://balindis-awards.balindi.workers.dev",
       "repo": "https://github.com/Evijo30-max/balindi-awards",
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-voyage.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/voyage",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-laundryservice.webp",
       "apk": "",
       "demo": "",
       "repo": "",
@@ -299,7 +299,7 @@
       "tags": []
     },
     {
-      "image": "",
+      "image": "/media/projet-camtrustbank.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/CamTrustBank",
@@ -318,7 +318,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-terraform-aws.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/terraform-aws",
@@ -334,11 +334,30 @@
         "HCL",
         "AWS"
       ]
+    },
+    {
+      "id": "equipe5",
+      "title": "Équipe 5 — Bases de données avancées",
+      "year": "2026",
+      "category": "Bases de données",
+      "status": "academique",
+      "description": "Recueil des trois projets de l'équipe 5 (ITT3-IR) : base relationnelle PostgreSQL (schéma, déclencheurs, transactions), base documentaire MongoDB et analyse de données sous RStudio (AFC, k-means).",
+      "tags": [
+        "PostgreSQL",
+        "MongoDB",
+        "R",
+        "SQL"
+      ],
+      "image": "/media/projet-equipe5.webp",
+      "demo": "",
+      "apk": "",
+      "repo": "https://github.com/Evijo30-max/Equipe5",
+      "hidden": false
     }
   ],
   "plannedProjects": [
     {
-      "image": "",
+      "image": "/media/projet-netpulse.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/netpulse",
@@ -356,7 +375,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-tunnelforge.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/tunnelforge",
@@ -374,7 +393,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-meshsense.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/meshsense",
@@ -392,7 +411,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-gridboard.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/gridboard",
@@ -410,7 +429,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-netcli.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/netcli",
@@ -428,7 +447,7 @@
       ]
     },
     {
-      "image": "",
+      "image": "/media/projet-homelab.webp",
       "apk": "",
       "demo": "",
       "repo": "https://github.com/Evijo30-max/homelab",
