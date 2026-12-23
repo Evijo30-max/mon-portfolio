@@ -209,6 +209,44 @@
   ],
   "projects": [
     {
+      "id": "spamguard",
+      "title": "SpamGuard",
+      "year": "2026",
+      "category": "Application mobile & IA",
+      "status": "academique",
+      "description": "Détection de SMS frauduleux : modèle scikit-learn (TF-IDF + Naive Bayes, 98,7 % d'exactitude), API FastAPI et application Android qui fonctionne même hors ligne avec le modèle embarqué. En binôme avec AKEH Laila Rosalie.",
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Android"
+      ],
+      "image": "/media/projet-spamguard.webp",
+      "demo": "",
+      "apk": "https://github.com/Evijo30-max/SpamGuard/releases/download/v1.0/SpamGuard-v1.0.apk",
+      "repo": "https://github.com/Evijo30-max/SpamGuard",
+      "hidden": false
+    },
+    {
+      "id": "suplink",
+      "title": "SupLink",
+      "year": "2026",
+      "category": "Application réseau",
+      "status": "academique",
+      "description": "Gestion du parc informatique de Sup'PTIC en client-serveur : serveur TCP multi-clients, alertes UDP, scan du réseau (ping, ARP, DNS inverse, NetBIOS, mDNS), réveil Wake-on-LAN, base SQLite et client graphique Tkinter.",
+      "tags": [
+        "Python",
+        "Sockets TCP/UDP",
+        "SQLite",
+        "Tkinter"
+      ],
+      "image": "/media/projet-suplink.webp",
+      "demo": "",
+      "apk": "",
+      "repo": "https://github.com/Evijo30-max/SupLink",
+      "hidden": false
+    },
+    {
       "image": "/media/projet-dailymobile.webp",
       "apk": "",
       "demo": "",
